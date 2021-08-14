@@ -9,6 +9,7 @@ export interface CurrentUser {
   name: string;
   avatar: string;
   roles: string[];
+  authMenuData: any[]
 }
 
 export interface UserModelState {
@@ -36,6 +37,7 @@ const initState: UserModelState = {
     name: '',
     avatar: '',
     roles: [],
+    authMenuData: []
   },
   message: 0,
 };

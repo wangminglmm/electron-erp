@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { connect, ConnectProps, Helmet, useIntl } from 'umi';
+import React, { useState, useEffect, useMemo } from 'react';
+import { connect, ConnectProps, Helmet, useIntl, useHistory } from 'umi';
 import { GlobalModelState } from '@/models/global';
 import { UserModelState } from '@/models/user';
 
@@ -30,6 +30,7 @@ export interface IndexLayoutProps extends ConnectProps {
   topNavEnable: boolean;
   headFixed: boolean;
   userRoles: string[];
+  authMenuData: any[]
 }
 
 const IndexLayout: React.FC<IndexLayoutProps> = props => {
@@ -42,10 +43,11 @@ const IndexLayout: React.FC<IndexLayoutProps> = props => {
     location,
     route,
     children,
+    authMenuData
   } = props;
 
   const { formatMessage } = useIntl();
-
+  const history = useHistory()
   const { pathname } = location;
   const { routes } = route;
 
@@ -105,10 +107,31 @@ const IndexLayout: React.FC<IndexLayoutProps> = props => {
       // setLeftOpenKeys(routeParentPaths);
     }
   }, [routeParentPaths, collapsed]);
-
+  const menuMap = useMemo(() => authMenuData.reduce((ret, item) => {
+    ret[item.fe_name] = item
+    return ret
+  }, {}), [authMenuData])
+  useEffect(() => {
+    console.log(location)
+    if (!menuMap[pathname]) {
+      // TODO
+      // history.push('/404')
+    }
+  }, [menuMap, pathname])
+  const filterMenu = (menus) => menus.filter((item) => {
+      const children = item.children?.filter(v => menuMap[v.name])
+      item.children = children
+      if (children?.length) {
+        return true
+      }
+      return menuMap[item.name]
+    })
   // 根据用户权限设置权限菜单
   useEffect(() => {
-    setMenuData(getPermissionMenuData(userRoles, IndexLayoutRoutes));
+    let menuData = getPermissionMenuData(userRoles, IndexLayoutRoutes)
+    // TODO
+    // menuData = filterMenu(menuData)
+    setMenuData(menuData);
   }, [userRoles]);
 
   return (
@@ -159,5 +182,6 @@ export default connect(
     topNavEnable: global.topNavEnable,
     headFixed: global.headFixed,
     userRoles: user.currentUser.roles,
+    authMenuData: user.currentUser.authMenuData
   }),
 )(IndexLayout);
