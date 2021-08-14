@@ -94,10 +94,10 @@ const TableList = () => {
             setShowEditModal(true)
           }}
         >
-          {formatMessage({id: 'page.common.column.edit'})}
+          {formatMessage({id: 'page.common.column.operate.edit'})}
         </a>,
         <a key="delete" onClick={() => handleDelete(record)}>
-          {formatMessage({id: 'page.common.column.delete'})}
+          {formatMessage({id: 'page.common.column.operate.delete'})}
         </a>,
       ],
     },

@@ -5,7 +5,9 @@ const mock = {};
 
 mock[`GET ${API_HOST || ''}/user/info`] = (req: Request, res: Response) => {
   const headers = req.headers;
-  if (headers[settings.ajaxHeadersTokenKey] === 'admin') {
+  console.log(headers)
+  const token = headers[settings.ajaxHeadersTokenKey?.toLocaleLowerCase()]
+  if (token === 'admin') {
     res.send({
       code: 0,
       data: {
@@ -15,7 +17,7 @@ mock[`GET ${API_HOST || ''}/user/info`] = (req: Request, res: Response) => {
         roles: ['admin'],
       },
     });
-  } else if (headers[settings.ajaxHeadersTokenKey] === 'user') {
+  } else if (token === 'user') {
     res.send({
       code: 0,
       data: {
@@ -25,7 +27,7 @@ mock[`GET ${API_HOST || ''}/user/info`] = (req: Request, res: Response) => {
         roles: ['user'],
       },
     });
-  } else if (headers[settings.ajaxHeadersTokenKey] === 'test') {
+  } else if (token === 'test') {
     res.send({
       code: 0,
       data: {
@@ -38,7 +40,7 @@ mock[`GET ${API_HOST || ''}/user/info`] = (req: Request, res: Response) => {
   } else {
     res.send({
       code: 10002,
-      data: {},
+      data: headers,
       msg: '未登录',
     });
   }

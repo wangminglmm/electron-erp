@@ -46,7 +46,7 @@ const Login: React.FC<LoginProps> = props => {
       <Form name="basic" onFinish={handleSubmit}>
         <Form.Item
           label=""
-          name="username"
+          name="user_name"
           rules={[
             {
               required: true,
@@ -54,7 +54,6 @@ const Login: React.FC<LoginProps> = props => {
           ]}
         >
           <Input
-            defaultValue="admin"
             prefix={<UserOutlined />}
           />
         </Form.Item>
@@ -69,7 +68,6 @@ const Login: React.FC<LoginProps> = props => {
           ]}
         >
           <Input.Password
-          defaultValue="123456"
             prefix={<UnlockOutlined />}
           />
         </Form.Item>

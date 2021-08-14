@@ -31,6 +31,7 @@ const Model: ModelType = {
       try {
         const response: ResponseData = yield call(accountLogin, payload);
         const { data } = response;
+        console.log(response)
         yield call(setToken, data.token || '');
 
         status = 'ok';

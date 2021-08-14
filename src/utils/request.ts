@@ -3,7 +3,7 @@
  * 更详细的 api 文档: https://github.com/umijs/umi-request
  * @author LiQingSong
  */
-import { history } from 'umi';
+import { history, getLocale } from 'umi';
 import { extend } from 'umi-request';
 import { notification, message } from 'antd';
 import settings from '@/config/settings';
@@ -102,7 +102,9 @@ request.use(async (ctx, next) => {
   const { options } = req;
 
   const headers = {};
+  console.log(getLocale())
   const headerToken = await getToken();
+  headers['Accept-Language'] = getLocale()
   if (headerToken) {
     headers[settings.ajaxHeadersTokenKey] = headerToken;
   }

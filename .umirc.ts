@@ -45,7 +45,13 @@ export default defineConfig({
     ),
   ),
   title: false,
-  proxy: {},
+  proxy: {
+    '/api': {
+      'target': 'http://120.78.179.163:8888',
+      'changeOrigin': true,
+      'pathRewrite': { '^/api' : '' },
+    },
+  },
   chainWebpack(memo /* ,  { webpack } */) {
     // 内置的 svg Rule 添加 exclude
     memo.module

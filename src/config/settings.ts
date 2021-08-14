@@ -45,7 +45,7 @@ const settings: SettingsType = {
   topNavEnable: true,
   headFixed: true,
   siteTokenKey: 'admin_antd_react_token',
-  ajaxHeadersTokenKey: 'x-token',
+  ajaxHeadersTokenKey: 'Authorization',
   ajaxResponseNoVerifyUrl: [
     '/user/login', // 用户登录
     '/user/info', // 获取用户信息
