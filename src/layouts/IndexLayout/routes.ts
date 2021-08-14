@@ -10,18 +10,21 @@ const IndexLayoutRoutes: RoutesDataItem[] = [
     title: 'index-layout.menu.systemManagement',
     path: '/system-management',
     redirect: '/system-management/backstage-administrator',
+    name: 'systemManagement',
     routes: [
       {
         icon: 'control',
         title: 'index-layout.menu.systemManagement.administrator',
         path: 'backstage-administrator',
         component: '@/pages/SystemManagement/BackstageAdministrator',
+        name: 'systemManagement.administrator',
       },
       {
         icon: 'edit',
         title: 'index-layout.menu.systemManagement.roleManagement',
         path: 'role-management',
         component: '@/pages/SystemManagement/RoleManagement',
+        name: 'systemManagement.roleManagement',
       },
     ],
   },
@@ -31,6 +34,7 @@ const IndexLayoutRoutes: RoutesDataItem[] = [
     title: 'index-layout.menu.customerManagement',
     path: '/customer-management',
     component: '@/pages/CustomerManagement',
+    name: 'customerManagement',
   },
   {
     icon: 'home',
