@@ -1,7 +1,7 @@
 import request from '@/utils/request';
 
-export async function fetchUserList(params) {
-  return request('/rbac/getUserList', {
+export async function fetchCustomerList(params) {
+  return request('/client', {
     params,
   });
 }

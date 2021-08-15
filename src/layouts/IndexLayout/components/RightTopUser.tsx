@@ -13,7 +13,6 @@ interface RightTopUserProps {
 
 const RightTopUser: React.FC<RightTopUserProps> = props => {
   const { currentUser, dispatch } = props;
-
   const { formatMessage } = useIntl();
 
   const onMenuClick = (event: MenuInfo) => {

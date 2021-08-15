@@ -3,20 +3,9 @@ import { Button, message, Modal } from "antd";
 import React, { useState, useRef } from "react";
 import { connect, useIntl, Dispatch } from "umi";
 import ProTable from "@ant-design/pro-table";
-import { ModalForm, ProFormText, ProFormSelect, ProFormTextArea } from "@ant-design/pro-form";
+import { ModalForm, ProFormText, ProFormSelect, ProFormTextArea, ProFormRadio } from "@ant-design/pro-form";
 import { dateFormat } from "@/utils/utils";
-import { addUser, fetchUserList, deleteUser } from "./service";
-
-const handleAdd = async (fields, record) => {
-  try {
-    await addUser({ ...fields, id: record?.id });
-    message.success(`${record ? "编辑" : "新增"}成功`);
-    return true;
-  } catch (error) {
-    return false;
-  }
-};
-
+import { fetchCustomerList } from "./service";
 const TableList = () => {
   const { formatMessage } = useIntl();
   const [showEditModal, setShowEditModal] = useState(false);
@@ -24,14 +13,24 @@ const TableList = () => {
   const actionRef = useRef();
   const [currentRow, setCurrentRow] = useState();
   const formRef = useRef();
+  const handleAdd = async (fields, record) => {
+    try {
+      await addUser({ ...fields, id: record?.id });
+      const tip = record ? formatMessage({id: 'page.common.operate.editSuccess'}) : formatMessage({id: 'page.common.operate.addSuccess'})
+      message.success(tip);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  };
   const handleDelete = record => {
     Modal.confirm({
-      title: "你确定要删除吗？",
+      title: formatMessage({id: 'page.common.confirm.delete'}),
       onOk: async () => {
         await deleteUser({
           id: record.id,
         });
-        message.success("删除成功");
+        message.success(formatMessage({id: 'page.common.operate.deleteSuccess'}));
         actionRef.current?.reload();
         formRef.current?.resetFields();
       },
@@ -45,17 +44,28 @@ const TableList = () => {
     },
     {
       title: formatMessage({ id: "page.customerManagement.column.userType" }),
-      dataIndex: "id",
+      dataIndex: "agent",
       order: -1,
+      valueEnum: {
+        1: {
+          text: formatMessage({
+            id: "page.customerManagement.enum.userType.daili",
+          }),
+        },
+        0: {
+          text: formatMessage({
+            id: "page.customerManagement.enum.userType.kehu",
+          }),
+        },
+      },
     },
     {
       title: formatMessage({ id: "page.customerManagement.column.userName" }),
-      dataIndex: "user_name",
+      dataIndex: "name",
     },
     {
       title: formatMessage({ id: "page.customerManagement.column.userSex" }),
       dataIndex: "sex",
-      hideInSearch: true,
       valueEnum: {
         1: {
           text: formatMessage({
@@ -73,7 +83,7 @@ const TableList = () => {
       title: formatMessage({
         id: "page.customerManagement.column.shippingMark",
       }),
-      dataIndex: "shippingMark",
+      dataIndex: "maitou",
     },
     {
       title: formatMessage({ id: "page.customerManagement.column.phone" }),
@@ -86,7 +96,7 @@ const TableList = () => {
     },
     {
       title: formatMessage({ id: "page.customerManagement.column.remark" }),
-      dataIndex: "remark",
+      dataIndex: "desc",
       hideInSearch: true,
     },
     {
@@ -189,7 +199,10 @@ const TableList = () => {
           </Button>,
         ]}
         request={(params, sorter, filter) =>
-          fetchUserList({ ...params, sorter, filter })
+          fetchCustomerList({ ...params, sorter, filter }).then(({ data }) => ({
+            total: data.total,
+            data: data.data
+          }))
         }
         columns={columns}
       />
@@ -197,7 +210,7 @@ const TableList = () => {
         <ModalForm
           labelCol={{ span: 4 }}
           wrapperCol={{ span: 20 }}
-          title={currentRow ? "编辑客户" : "新增客户"}
+          title={currentRow ? formatMessage(({id: 'page.common.column.operate.edit'})) : formatMessage(({id: 'page.common.column.operate.add'}))}
           width="600px"
           layout="horizontal"
           labelWidth="auto"
@@ -220,14 +233,14 @@ const TableList = () => {
             status: currentRow?.status || 1,
           }}
         >
-          <ProFormText
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-            name="user_name"
-            label="用户名称"
+          <ProFormRadio.Group
+              name="user_type"
+              label={formatMessage({id: 'page.customerManagement.column.userType'})}
+              options={[
+                  { label: formatMessage({id: 'page.customerManagement.enum.userType.daili'}), value: 1 },
+                  { label: formatMessage({id: 'page.customerManagement.enum.userType.kehu'}), value: 0 }
+              ]}
+              rules={[{ required: true, }]}
           />
           <ProFormText
             rules={[
@@ -236,17 +249,26 @@ const TableList = () => {
               },
             ]}
             name="user_name"
-            label="用户唛头"
+            label={formatMessage({id: 'page.customerManagement.column.userName'})}
           />
           <ProFormText
             rules={[
               {
                 required: true,
               },
-              { pattern: /^1[0-9]{10}/, message: "请输入正确的手机号" },
+            ]}
+            name="user_name"
+            label={formatMessage({id: 'page.customerManagement.column.shippingMark'})}
+          />
+          <ProFormText
+            rules={[
+              {
+                required: true,
+              },
+              { pattern: /^1[0-9]{10}/ },
             ]}
             name="mobile"
-            label="手机号码"
+            label={formatMessage({id: 'page.customerManagement.column.phone'})}
           />
           <ProFormText
             rules={[
@@ -255,7 +277,7 @@ const TableList = () => {
               }
             ]}
             name="address"
-            label="用户地址"
+            label={formatMessage({id: 'page.customerManagement.column.address'})}
           />
 
           <ProFormSelect
@@ -265,7 +287,7 @@ const TableList = () => {
               },
             ]}
             name="sex"
-            label="用户性别"
+            label={formatMessage({id: 'page.customerManagement.column.userSex'})}
             valueEnum={{
               1: {
                 text: formatMessage({
@@ -281,7 +303,7 @@ const TableList = () => {
           />
           <ProFormTextArea
             name="remard"
-            label="备注"
+            label={formatMessage({id: 'page.customerManagement.column.remark'})}
 
           />
         </ModalForm>

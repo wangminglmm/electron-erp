@@ -46,10 +46,10 @@ export default defineConfig({
   ),
   title: false,
   proxy: {
-    '/api': {
+    '/index': {
       'target': 'http://120.78.179.163:8888',
       'changeOrigin': true,
-      'pathRewrite': { '^/api' : '' },
+      'pathRewrite': { '' : '' },
     },
   },
   chainWebpack(memo /* ,  { webpack } */) {
@@ -93,7 +93,6 @@ export default defineConfig({
   },
   electronBuilder: {
     routerMode: 'hash', // 路由 只能是hash或memory
-    mainSrc: 'src/main', //默认主进程目录
     outputDir: 'dist_electron', // 默认打包目录
     externals: [],  // 不配置的无法使用
     rendererTarget: 'electron-renderer', // 构建目标electron-renderer 或 web

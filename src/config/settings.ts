@@ -18,7 +18,10 @@ export interface SettingsType {
    * 站点本地存储Token 的 Key值
    */
   siteTokenKey: string;
-
+  /**
+   * 站点本地存储用户名 的 Key值
+   */
+  siteUserNameKey: string;
   /**
    * Ajax请求头发送Token 的 Key值
    */
@@ -44,7 +47,8 @@ const settings: SettingsType = {
   siteTitle: 'erp',
   topNavEnable: true,
   headFixed: true,
-  siteTokenKey: 'admin_antd_react_token',
+  siteTokenKey: 'login_token',
+  siteUserNameKey: 'login_username',
   ajaxHeadersTokenKey: 'Authorization',
   ajaxResponseNoVerifyUrl: [
     '/user/login', // 用户登录
