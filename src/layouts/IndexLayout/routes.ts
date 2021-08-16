@@ -25,7 +25,7 @@ const IndexLayoutRoutes: RoutesDataItem[] = [
         path: 'role-management',
         component: '@/pages/SystemManagement/RoleManagement',
         name: 'systemManagement.roleManagement',
-      },
+      }
     ],
   },
   // 客户管理
@@ -33,8 +33,17 @@ const IndexLayoutRoutes: RoutesDataItem[] = [
     icon: 'home',
     title: 'index-layout.menu.customerManagement',
     path: '/customer-management',
-    component: '@/pages/CustomerManagement',
+    redirect: '/system-management/backstage-administrator',
     name: 'customerManagement',
+    routes: [
+      {
+        icon: 'control',
+        title: 'index-layout.menu.customerManagement.cargoManagement',
+        path: 'cargo-management',
+        component: '@/pages/CustomerManagement/CargoManagement',
+        name: 'customerManagement.cargoManagement',
+      }
+    ]
   },
   {
     icon: 'home',

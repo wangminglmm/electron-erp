@@ -7,6 +7,7 @@ export default {
   'index-layout.menu.systemManagement.roleManagement': '角色管理',
 
   'index-layout.menu.customerManagement': '客户管理',
+  'index-layout.menu.customerManagement.cargoManagement': '货物管理',
 
   'index-layout.menu.home': '首页',
   'index-layout.menu.home.workplace': '工作台',
