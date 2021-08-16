@@ -31,9 +31,21 @@ export default {
   'page.cargoManagement.column.desc': '备注',
   'page.cargoManagement.column.state': '状态',
 
-
+  // 操作字段
+  'page.cargoManagement.operate.add': '新增货物信息',
+  'page.cargoManagement.operate.exWarehouse': '确认出库',
+  'page.cargoManagement.operate.receiving': '确认收货',
+  'page.cargoManagement.operate.supplementCostPrice': '补充成本价',
+  'page.cargoManagement.operate.supplementSellingPrice': '补充卖价',
+  'page.cargoManagement.operate.addGoods': '添加货物信息',
+  'page.cargoManagement.operate.import': '导入excel',
+  'page.cargoManagement.operate.download': '下载模版',
 
   // form字段
-  'page.backstageAdministrator.field.setPassword': '权限管理',
+  'page.cargoManagement.form.customer': '客户名称',
+  'page.cargoManagement.form.customerType': '客户类型',
+  'page.cargoManagement.form.shippingMark': '唛头',
+  'page.cargoManagement.form.phone': '客户联系电话',
+  'page.cargoManagement.form.placeholder.customer': '请选择客户',
 
 };

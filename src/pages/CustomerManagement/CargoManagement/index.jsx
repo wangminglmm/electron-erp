@@ -1,4 +1,3 @@
-import { PlusOutlined } from '@ant-design/icons';
 import { Button, message, Modal, Tree, Form } from 'antd';
 import React, { useState, useRef } from 'react';
 import { connect, useIntl, Dispatch } from "umi";
@@ -8,7 +7,7 @@ import AuthTree from '@/components/AuthTree'
 import { dateFormat } from '@/utils/utils'
 import { fetchRoleList, addRole, deleteRole } from './service';
 import { COLUMNS_KEYS, SEARCH_KEYS } from './config';
-
+import AddTable from './components/AddTable'
 
 
 const TableList = (props) => {
@@ -17,6 +16,45 @@ const TableList = (props) => {
   const actionRef = useRef();
   const formRef = useRef();
   const [currentRow, setCurrentRow] = useState();
+  // 操作配置
+  const OPERATE_CONFIG = {
+    'page.cargoManagement.operate.add': { // 新增
+      func: () => {
+        setShowEditModal(true)
+      }
+    },
+    'page.cargoManagement.operate.exWarehouse': { // 确认出库
+      func: () => {
+        setExWarehouse()
+      }
+    },
+    'page.cargoManagement.operate.receiving': { // 确认收货
+      func: () => {
+        setReceiving()
+      }
+    },
+    'page.common.column.operate.export': { // 导出
+      func: () => {
+        setExport()
+      }
+    },
+    'page.cargoManagement.operate.supplementCostPrice': { // 补充成本价
+      func: () => {
+        setSupplementCostPrice()
+      }
+    },
+    'page.cargoManagement.operate.supplementSellingPrice': { // 补充卖价
+      func: () => {
+        setSupplementSellingPrice()
+      }
+    }
+  }
+  const setExWarehouse = () => {}
+  const setReceiving = () => {}
+  const setExport = () => {}
+  const setSupplementCostPrice = () => {}
+  const setSupplementSellingPrice = () => {}
+
   const handleAdd = async (fields, record) => {
     try {
       await addRole({ ...fields, id: record?.id });
@@ -86,18 +124,13 @@ const TableList = (props) => {
           labelWidth: 100,
         }}
         scroll={{ x: 2300 }}
-        toolBarRender={() => [
-          <Button
-            type="primary"
-            key="primary"
-            onClick={() => {
-              setShowEditModal(true);
-              setCurrentRow(undefined)
-            }}
-          >
-            <PlusOutlined /> {formatMessage({id: 'page.common.column.operate.add'})}
-          </Button>,
-        ]}
+        toolBarRender={() => {
+          return Object.keys(OPERATE_CONFIG).map(key => {
+            return <Button type="primary" key="primary" onClick={() => OPERATE_CONFIG[key].func()}>
+              {formatMessage({ id: key })}
+            </Button>
+          })
+        }}
         request={(params, sorter, filter) => fetchRoleList({ ...params, sorter, filter })}
         columns={columns}
       />
@@ -107,7 +140,7 @@ const TableList = (props) => {
           labelCol={{ span: 4 }}
           wrapperCol={{ span: 20 }}
           title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.common.column.operate.add'})}
-          width="600px"
+          width="1600px"
           layout="horizontal"
           labelWidth="auto"
           visible={showEditModal}
@@ -115,40 +148,20 @@ const TableList = (props) => {
           destroyOnClose
           formRef={formRef}
           onFinish={async (value) => {
-          const success = await handleAdd(value, currentRow);
-          if (success) {
-            setShowEditModal(false);
-            actionRef.current?.reload();
-            formRef.current?.resetFields()
-          }
-        }}
+            const success = await handleAdd(value, currentRow);
+            if (success) {
+              setShowEditModal(false);
+              actionRef.current?.reload();
+              formRef.current?.resetFields()
+            }
+          }}
           initialValues={{
-          name: currentRow?.name,
-          description: currentRow?.description,
-          ids: currentRow?.permission_ids,
-        }}
+            name: currentRow?.name,
+            description: currentRow?.description,
+            ids: currentRow?.permission_ids,
+          }}
         >
-          <ProFormText
-            rules={[
-            {
-              required: true,
-            },
-          ]}
-            name="name"
-            label={formatMessage({id: 'page.roleManagement.column.name'})}
-          />
-          <ProFormText
-            rules={[
-            {
-              required: true,
-            },
-          ]}
-            name="description"
-            label={formatMessage({id: 'page.roleManagement.column.description'})}
-          />
-          <Form.Item label={formatMessage({id: 'page.backstageAdministrator.field.setPassword'})} name="ids">
-            <AuthTree />
-          </Form.Item>
+          <AddTable></AddTable>
         </ModalForm>
       }
 
