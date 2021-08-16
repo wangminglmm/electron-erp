@@ -33,16 +33,29 @@ const IndexLayoutRoutes: RoutesDataItem[] = [
     icon: 'home',
     title: 'index-layout.menu.customerManagement',
     path: '/customer-management',
-    redirect: '/system-management/backstage-administrator',
+    component: '@/pages/CustomerManagement',
     name: 'customerManagement',
+  },
+  // 货物管理
+  {
+    icon: 'home',
+    title: 'index-layout.menu.cargoManagement',
+    path: '/cargo-management',
+    name: 'cargoManagement',
+    redirect: '/cargo-management/list',
     routes: [
       {
-        icon: 'control',
-        title: 'index-layout.menu.customerManagement.cargoManagement',
-        path: 'cargo-management',
-        component: '@/pages/CustomerManagement/CargoManagement',
-        name: 'customerManagement.cargoManagement',
-      }
+        title: 'index-layout.menu.cargoManagement.list',
+        path: 'list',
+        component: '@/pages/CargoManagement',
+        name: 'customerManagement.list',
+      },
+      {
+        title: 'index-layout.menu.areaManagement',
+        path: '/cargo-management/area-list',
+        component: '@/pages/AreaManagement',
+        name: 'areaManagement',
+      },
     ]
   },
 ];

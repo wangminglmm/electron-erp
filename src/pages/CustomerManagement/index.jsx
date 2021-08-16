@@ -5,7 +5,7 @@ import { connect, useIntl, Dispatch } from "umi";
 import ProTable from "@ant-design/pro-table";
 import { ModalForm, ProFormText, ProFormSelect, ProFormTextArea, ProFormRadio } from "@ant-design/pro-form";
 import { dateFormat } from "@/utils/utils";
-import { fetchCustomerList } from "./service";
+import { fetchCustomerList, editCustomer } from "./service";
 const TableList = () => {
   const { formatMessage } = useIntl();
   const [showEditModal, setShowEditModal] = useState(false);
@@ -15,11 +15,12 @@ const TableList = () => {
   const formRef = useRef();
   const handleAdd = async (fields, record) => {
     try {
-      await addUser({ ...fields, id: record?.id });
+      await editCustomer({ ...fields, id: record?.id });
       const tip = record ? formatMessage({id: 'page.common.operate.editSuccess'}) : formatMessage({id: 'page.common.operate.addSuccess'})
       message.success(tip);
       return true;
     } catch (error) {
+      console.error(error)
       return false;
     }
   };
@@ -83,7 +84,7 @@ const TableList = () => {
       title: formatMessage({
         id: "page.customerManagement.column.shippingMark",
       }),
-      dataIndex: "maitou",
+      dataIndex: "mark",
     },
     {
       title: formatMessage({ id: "page.customerManagement.column.phone" }),
@@ -99,22 +100,22 @@ const TableList = () => {
       dataIndex: "desc",
       hideInSearch: true,
     },
-    {
-      title: formatMessage({ id: "page.customerManagement.column.status" }),
-      dataIndex: "status",
-      valueEnum: {
-        1: {
-          text: formatMessage({
-            id: "page.customerManagement.enum.status.open",
-          }),
-        },
-        0: {
-          text: formatMessage({
-            id: "page.customerManagement.enum.status.close",
-          }),
-        },
-      },
-    },
+    // {
+    //   title: formatMessage({ id: "page.common.column.status" }),
+    //   dataIndex: "status",
+    //   valueEnum: {
+    //     1: {
+    //       text: formatMessage({
+    //         id: "page.customerManagement.enum.status.open",
+    //       }),
+    //     },
+    //     0: {
+    //       text: formatMessage({
+    //         id: "page.customerManagement.enum.status.close",
+    //       }),
+    //     },
+    //   },
+    // },
     {
       title: formatMessage({
         id: "page.customerManagement.column.operate.createTime",
@@ -139,7 +140,7 @@ const TableList = () => {
       },
     },
     {
-      title: formatMessage({ id: "page.customerManagement.column.operate" }),
+      title: formatMessage({ id: "page.common.column.operate" }),
       valueType: "option",
       render: (text, record, _, action) => [
         <a
@@ -149,11 +150,11 @@ const TableList = () => {
             setShowEditModal(true);
           }}
         >
-          {formatMessage({ id: "page.customerManagement.column.operate.edit" })}
+          {formatMessage({ id: "page.common.column.operate.edit" })}
         </a>,
         <a key="delete" onClick={() => handleDelete(record)}>
           {formatMessage({
-            id: "page.customerManagement.column.operate.delete",
+            id: "page.common.column.operate.delete",
           })}
         </a>,
       ],
@@ -178,7 +179,7 @@ const TableList = () => {
           >
             <PlusOutlined />{" "}
             {formatMessage({
-              id: "page.customerManagement.column.operate.add",
+              id: "page.common.column.operate.add",
             })}
           </Button>,
           <Button type="primary" key="primary">
@@ -189,12 +190,12 @@ const TableList = () => {
           </Button>,
           <Button type="primary" key="primary">
             {formatMessage({
-              id: "page.customerManagement.column.operate.delete",
+              id: "page.common.column.operate.delete",
             })}
           </Button>,
           <Button type="primary" key="primary">
             {formatMessage({
-              id: "page.customerManagement.column.operate.export",
+              id: "page.common.column.operate.export",
             })}
           </Button>,
         ]}
@@ -226,15 +227,11 @@ const TableList = () => {
             }
           }}
           initialValues={{
-            user_name: currentRow?.user_name,
-            mobile: currentRow?.mobile,
-            password: currentRow?.password,
-            role_ids: currentRow?.role?.map(item => item.id),
-            status: currentRow?.status || 1,
+            ...currentRow
           }}
         >
           <ProFormRadio.Group
-              name="user_type"
+              name="agent"
               label={formatMessage({id: 'page.customerManagement.column.userType'})}
               options={[
                   { label: formatMessage({id: 'page.customerManagement.enum.userType.daili'}), value: 1 },
@@ -248,7 +245,7 @@ const TableList = () => {
                 required: true,
               },
             ]}
-            name="user_name"
+            name="name"
             label={formatMessage({id: 'page.customerManagement.column.userName'})}
           />
           <ProFormText
@@ -257,17 +254,16 @@ const TableList = () => {
                 required: true,
               },
             ]}
-            name="user_name"
+            name="mark"
             label={formatMessage({id: 'page.customerManagement.column.shippingMark'})}
           />
           <ProFormText
             rules={[
               {
                 required: true,
-              },
-              { pattern: /^1[0-9]{10}/ },
+              }
             ]}
-            name="mobile"
+            name="phone"
             label={formatMessage({id: 'page.customerManagement.column.phone'})}
           />
           <ProFormText
@@ -288,21 +284,20 @@ const TableList = () => {
             ]}
             name="sex"
             label={formatMessage({id: 'page.customerManagement.column.userSex'})}
-            valueEnum={{
-              1: {
-                text: formatMessage({
-                  id: "page.customerManagement.enum.userSex.nan",
-                }),
-              },
-              0: {
-                text: formatMessage({
-                  id: "page.customerManagement.enum.userSex.nv",
-                }),
-              },
-            }}
+            options={[{
+              value: 1,
+              label: formatMessage({
+                id: "page.customerManagement.enum.userSex.nan",
+              })
+            }, {
+              value: 0,
+              label: formatMessage({
+                id: "page.customerManagement.enum.userSex.nv",
+              })
+            }]}
           />
           <ProFormTextArea
-            name="remard"
+            name="desc"
             label={formatMessage({id: 'page.customerManagement.column.remark'})}
 
           />

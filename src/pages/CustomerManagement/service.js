@@ -6,15 +6,8 @@ export async function fetchCustomerList(params) {
   });
 }
 // 编辑传入id
-export async function addUser(params) {
-  return request('/rbac/createUser', {
-    method: 'POST',
-    data: { ...params },
-  });
-}
-
-export async function deleteUser(params) {
-  return request('/rbac/delUser', {
+export async function editCustomer(params) {
+  return request('/client/save', {
     method: 'POST',
     data: { ...params },
   });
