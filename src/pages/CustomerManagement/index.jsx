@@ -5,7 +5,7 @@ import { connect, useIntl, Dispatch } from "umi";
 import ProTable from "@ant-design/pro-table";
 import { ModalForm, ProFormText, ProFormSelect, ProFormTextArea, ProFormRadio } from "@ant-design/pro-form";
 import { dateFormat } from "@/utils/utils";
-import { fetchCustomerList, editCustomer } from "./service";
+import { fetchCustomerList, editCustomer, deleteCustomer } from "./service";
 const TableList = () => {
   const { formatMessage } = useIntl();
   const [showEditModal, setShowEditModal] = useState(false);
@@ -28,7 +28,7 @@ const TableList = () => {
     Modal.confirm({
       title: formatMessage({id: 'page.common.confirm.delete'}),
       onOk: async () => {
-        await deleteUser({
+        await deleteCustomer({
           id: record.id,
         });
         message.success(formatMessage({id: 'page.common.operate.deleteSuccess'}));
@@ -100,22 +100,6 @@ const TableList = () => {
       dataIndex: "desc",
       hideInSearch: true,
     },
-    // {
-    //   title: formatMessage({ id: "page.common.column.status" }),
-    //   dataIndex: "status",
-    //   valueEnum: {
-    //     1: {
-    //       text: formatMessage({
-    //         id: "page.customerManagement.enum.status.open",
-    //       }),
-    //     },
-    //     0: {
-    //       text: formatMessage({
-    //         id: "page.customerManagement.enum.status.close",
-    //       }),
-    //     },
-    //   },
-    // },
     {
       title: formatMessage({
         id: "page.customerManagement.column.operate.createTime",
@@ -180,17 +164,6 @@ const TableList = () => {
             <PlusOutlined />{" "}
             {formatMessage({
               id: "page.common.column.operate.add",
-            })}
-          </Button>,
-          <Button type="primary" key="primary">
-            {formatMessage({ id: "page.customerManagement.enum.status.open" })}
-          </Button>,
-          <Button type="primary" key="primary">
-            {formatMessage({ id: "page.customerManagement.enum.status.close" })}
-          </Button>,
-          <Button type="primary" key="primary">
-            {formatMessage({
-              id: "page.common.column.operate.delete",
             })}
           </Button>,
           <Button type="primary" key="primary">

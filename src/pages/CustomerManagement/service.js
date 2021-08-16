@@ -12,3 +12,11 @@ export async function editCustomer(params) {
     data: { ...params },
   });
 }
+
+// 删除
+export async function deleteCustomer(params) {
+  return request('/area/del', {
+    method: 'POST',
+    data: { ...params },
+  });
+}

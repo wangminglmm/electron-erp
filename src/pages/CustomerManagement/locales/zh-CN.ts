@@ -9,15 +9,14 @@ export default {
   'page.customerManagement.column.remark': '备注',
   'page.customerManagement.column.operate.add_daili': '新增代理',
   'page.customerManagement.column.operate.add_kehu': '新增客户',
-  'page.customerManagement.column.operate.export': '导出',
   'page.customerManagement.column.operate.createTime': '创建时间',
   // 枚举
   'page.customerManagement.enum.userType.daili': '代理',
   'page.customerManagement.enum.userType.kehu': '客户',
   'page.customerManagement.enum.userSex.nan': '男',
   'page.customerManagement.enum.userSex.nv': '女',
-  'page.customerManagement.enum.status.open': '启用',
-  'page.customerManagement.enum.status.close': '禁用',
+  // 'page.customerManagement.enum.status.open': '启用',
+  // 'page.customerManagement.enum.status.close': '禁用',
 
 
 };
