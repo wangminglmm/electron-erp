@@ -1,5 +1,5 @@
 import { Effect, Reducer } from 'umi';
-import { setToken } from '@/utils/localToken';
+import { setToken, setUsername } from '@/utils/localToken';
 import { ResponseData } from '@/utils/request';
 import { accountLogin } from './service';
 
@@ -33,6 +33,7 @@ const Model: ModelType = {
         const { data } = response;
         console.log(response)
         yield call(setToken, data.token || '');
+        yield call(setUsername, payload.user_name || '');
 
         status = 'ok';
       } catch (error) {

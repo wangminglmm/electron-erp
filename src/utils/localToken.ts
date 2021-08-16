@@ -9,11 +9,29 @@ export const getToken = async (): Promise<string | null> => {
 };
 
 /**
+ * 获取本地username
+ */
+export const getUsername = async (): Promise<string | null> => {
+  return await localforage.getItem(settings.siteUserNameKey);
+};
+/**
  * 设置存储本地Token
  */
 export const setToken = async (token: string): Promise<boolean> => {
   try {
     await localforage.setItem(settings.siteTokenKey, token);
+    return true;
+  } catch (error) {
+    return false;
+  }
+};
+
+/**
+ * 设置存储本地Token
+ */
+export const setUsername = async (username: string): Promise<boolean> => {
+  try {
+    await localforage.setItem(settings.siteUserNameKey, username);
     return true;
   } catch (error) {
     return false;

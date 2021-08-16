@@ -90,10 +90,14 @@ const errorHandler = (error: {
 /**
  * 配置request请求时的默认参数
  */
+
+const userAgent = navigator.userAgent.toLowerCase()
+const isElectron = userAgent.indexOf(' electron/') > -1
+const host = isElectron ? 'http://120.78.179.163:8888' : ''
 const request = extend({
   errorHandler, // 默认错误处理
   credentials: 'same-origin', // 默认请求是否带上cookie
-  prefix: API_HOST,
+  prefix: host + API_HOST,
 });
 
 request.use(async (ctx, next) => {

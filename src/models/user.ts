@@ -1,7 +1,7 @@
 import { Effect, Reducer, history } from 'umi';
 import { stringify } from 'querystring';
 import { ResponseData } from '@/utils/request';
-import { queryCurrent, queryMessage } from '@/services/user';
+import { queryCurrent, queryMessage, getPermission} from '@/services/user';
 import { removeToken } from '@/utils/localToken';
 
 export interface CurrentUser {
@@ -51,10 +51,14 @@ const UserModel: UserModelType = {
     *fetchCurrent(_, { call, put }) {
       try {
         const response: ResponseData = yield call(queryCurrent);
-        const { data } = response;
+        const {data: authMenuData = []}: ResponseData = yield call(getPermission);
+        const { data = {} } = response;
         yield put({
           type: 'saveCurrentUser',
-          payload: data || {},
+          payload: {
+            ...data,
+            authMenuData: authMenuData || []
+          },
         });
         return true;
       } catch (error) {

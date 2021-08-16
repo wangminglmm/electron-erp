@@ -250,7 +250,7 @@ const IndexLayoutRoutes: RoutesDataItem[] = [
         component: '@/pages/roles/test',
       },
     ],
-  },
+  }
 ];
 
 export default IndexLayoutRoutes;
