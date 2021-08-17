@@ -1,4 +1,6 @@
 import { getAreaList } from './service';
+import { useIntl } from "umi";
+
 // 列表字段
 export const COLUMNS_KEYS = [
   'name', 'phone', 'shippingMark', 'customerType', 'tabulateDate', 'client_code', 'transport',
@@ -8,112 +10,105 @@ export const COLUMNS_KEYS = [
   'advance_fee', 'payment_method', 'total_payment', 'desc', 'state']
 
 // 查询字段配置
-export const SEARCH_CONFIG = {
-  'name': {
-    hideInSearch: false
-  },
-  'shippingMark': {
-    hideInSearch: false
-  },
-  'tabulateDate': {
-    hideInSearch: false,
-    valueType: 'dateRange',
-    search: {
-      transform: (value) => ({
-        startTime: value[0],
-        endTime: value[1],
-      }),
-    }
-  },
-  'state': {
-    hideInSearch: false,
-    valueEnum: {
-      '1': {
-        text: '已入库',
-      },
-      '2': {
-        text: '已出库',
-      },
-      '3': {
-        text: '已到达',
-      },
+export const SEARCH_CONFIG = () => {
+  const { formatMessage } = useIntl();
+  return {
+    'name': {
+      hideInSearch: false
     },
-  },
-  'date': {
-    hideInSearch: false,
-    valueType: 'date',
-  },
-  'category_id': {
-    hideInSearch: false,
-    valueEnum: {
-      '1': {
-        text: '小百货',
-      },
-      '2': {
-        text: '大百货',
-      },
-      '3': {
-        text: '服装',
-      },
-      '4': {
-        text: '鞋子',
-      },
-      '5': {
-        text: '特殊货品',
-      },
+    'shippingMark': {
+      hideInSearch: false
     },
-  },
-  'transport': {
-    hideInSearch: false,
-    valueEnum: {
-      '1': {
-        text: '特快',
-      },
-      '2': {
-        text: '普快',
-      },
-      '3': {
-        text: '慢路',
-      },
-      '4': {
-        text: '铁路',
-      },
-      '5': {
-        text: '海运',
-      },
-      '5': {
-        text: '汽运',
+    'tabulateDate': {
+      hideInSearch: false,
+      valueType: 'dateRange',
+      search: {
+        transform: (value) => ({
+          startTime: value[0],
+          endTime: value[1],
+        }),
       }
     },
-  },
-  'departure': {
-    hideInSearch: false,
-    valueType: 'select',
-    request: () => requestAreaList(),
-    params: {},
-  },
-  'destination': {
-    hideInSearch: false,
-    valueType: 'select',
-    request: () => requestAreaList(),
-    params: {},
-  },
-  'forward_company': {
-    hideInSearch: false,
-    valueType: 'select',
-    request: () => requestCompanyList(),
-    params: {},
+    'state': {
+      hideInSearch: false,
+      valueEnum: {
+        '1': {
+          text: formatMessage({id: 'page.cargoManagement.options.state_1'}),
+        },
+        '2': {
+          text: formatMessage({id: 'page.cargoManagement.options.state_2'}),
+        },
+        '3': {
+          text: formatMessage({id: 'page.cargoManagement.options.state_3'}),
+        },
+      },
+    },
+    'date': {
+      hideInSearch: false,
+      valueType: 'date',
+    },
+    'category_id': {
+      hideInSearch: false,
+      valueEnum: {
+        '1': {
+          text: formatMessage({id: 'page.cargoManagement.options.category_1'}),
+        },
+        '2': {
+          text: formatMessage({id: 'page.cargoManagement.options.category_2'}),
+        },
+        '3': {
+          text: formatMessage({id: 'page.cargoManagement.options.category_3'}),
+        },
+        '4': {
+          text: formatMessage({id: 'page.cargoManagement.options.category_4'}),
+        },
+        '5': {
+          text: formatMessage({id: 'page.cargoManagement.options.category_5'}),
+        },
+      },
+    },
+    'transport': {
+      hideInSearch: false,
+      valueEnum: {
+        '1': {
+          text: formatMessage({id: 'page.cargoManagement.options.transport_1'}),
+        },
+        '2': {
+          text: formatMessage({id: 'page.cargoManagement.options.transport_2'}),
+        },
+        '3': {
+          text: formatMessage({id: 'page.cargoManagement.options.transport_3'}),
+        },
+        '4': {
+          text: formatMessage({id: 'page.cargoManagement.options.transport_4'}),
+        },
+        '5': {
+          text: formatMessage({id: 'page.cargoManagement.options.transport_5'}),
+        },
+        '5': {
+          text: formatMessage({id: 'page.cargoManagement.options.transport_6'}),
+        }
+      },
+    },
+    'departure': {
+      hideInSearch: false,
+      valueType: 'select',
+      request: () => requestAreaList(),
+      params: {},
+    },
+    'destination': {
+      hideInSearch: false,
+      valueType: 'select',
+      request: () => requestAreaList(),
+      params: {},
+    },
+    'forward_company': {
+      hideInSearch: false
+    }
   }
 }
 
-const requestAreaList = async () => {
-  const data = await getAreaList()
-  return data.data.data.map(item => {
-    return { label: item.area, value: item.id}
-  })
-}
-
-const requestCompanyList = async () => {
+export const requestAreaList = async () => {
   const data = await getAreaList()
   return data.data.data.map(item => {
     return { label: item.area, value: item.id}

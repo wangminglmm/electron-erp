@@ -85,7 +85,7 @@ const TableList = (props) => {
       fixed: 'left',
     },
     ...COLUMNS_KEYS.map(key => {
-      const ohter = SEARCH_CONFIG[key] || {}
+      const ohter = SEARCH_CONFIG()[key] || {}
       return {
         title: formatMessage({id: `page.cargoManagement.column.${key}`}),
         dataIndex: key,
@@ -138,8 +138,6 @@ const TableList = (props) => {
       {
         showEditModal &&
         <ModalForm
-          labelCol={{ span: 4 }}
-          wrapperCol={{ span: 20 }}
           title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.cargoManagement.operate.add'})}
           width="1200px"
           layout="horizontal"
