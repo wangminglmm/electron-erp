@@ -5,14 +5,17 @@ import ProTable from '@ant-design/pro-table';
 import { ModalForm, ProFormText, ProFormSelect, } from '@ant-design/pro-form';
 import { COLUMNS_KEYS, SEARCH_KEYS } from '../config';
 import { PlusOutlined } from '@ant-design/icons';
-import { fetchRoleList, addRole, deleteRole } from '../service';
+import { getCustomerList, fetchRoleList, addRole, deleteRole } from '../service';
+import { useHistory } from 'umi';
 
 const TableList = (props) => {
   const [form] = Form.useForm();
   const { formatMessage } = useIntl();
   const [showEditModal, setShowEditModal] = useState(false);
+  const [selectCustomer, setSelectCustomer] = useState();
   const actionRef = useRef();
   const formRef = useRef();
+  const history = useHistory();
   const OPERATE_CONFIG = {
     'page.cargoManagement.operate.addGoods': {
       func: () => {}
@@ -25,6 +28,13 @@ const TableList = (props) => {
     }
   }
   const handleDelete = () => {}
+  // 获取客户列表
+  const requestCustomerList = async () => {
+    const data = await getCustomerList()
+    return data.data.data.map(item => {
+      return { ...item, label: item.name, value: item.id}
+    })
+  }
   const columns = [
     {
       dataIndex: 'index',
@@ -65,12 +75,22 @@ const TableList = (props) => {
   return (
     <div>
       <div style={{marginBottom: '12px'}}>
-        <span style={{color: 'red'}}>*</span>为必填项</div>
+        <span style={{color: 'red'}}>*</span>
+        {formatMessage({id: 'page.cargoManagement.form.required'})}
+      </div>
       <Form form={form} layout="inline" name="dynamic_rule">
         <Form.Item name="username"
         label={formatMessage({id: 'page.cargoManagement.form.customer'})}
         rules={[{ required: true}]}>
-          <Input
+          <ProFormSelect
+            name="customer"
+            label=""
+            params={{}}
+            valueType="select"
+            request={requestCustomerList}
+            fieldProps={{onChange:(val, obj) => {
+              setSelectCustomer(obj)
+            }}}
             placeholder={formatMessage({id: 'page.cargoManagement.form.placeholder.customer'})}
           />
         </Form.Item>
@@ -78,15 +98,31 @@ const TableList = (props) => {
           <Button
             type="primary"
             key="primary"
-            onClick={() => {}}
+            onClick={() => {
+              history.push('/customer-management')
+            }}
           >
             <PlusOutlined />
           </Button>
         </Form.Item>
         <Form.Item>
-          <span style={{marginRight: '12px'}}>{formatMessage({id: 'page.cargoManagement.form.customerType'})}:</span>
-          <span style={{marginRight: '12px'}}>{formatMessage({id: 'page.cargoManagement.form.shippingMark'})}:</span>
-          <span>{formatMessage({id: 'page.cargoManagement.form.phone'})}:</span>
+          <span style={{marginRight: '20px'}}>
+            {formatMessage({id: 'page.cargoManagement.form.customerType'})}:
+            {selectCustomer?.agent === 0 ?
+            formatMessage({
+              id: "page.customerManagement.enum.userType.kehu",
+            }): formatMessage({
+              id: "page.customerManagement.enum.userType.daili",
+            })}
+          </span>
+          <span style={{marginRight: '12px'}}>
+            {formatMessage({id: 'page.cargoManagement.form.shippingMark'})}:
+            {selectCustomer?.mark}
+          </span>
+          <span>
+            {formatMessage({id: 'page.cargoManagement.form.phone'})}:
+            {selectCustomer?.phone}
+          </span>
         </Form.Item>
       </Form>
 

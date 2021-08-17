@@ -42,6 +42,7 @@ export default {
   'page.cargoManagement.operate.download': '下载模版',
 
   // form字段
+  'page.cargoManagement.form.required': '为必填项',
   'page.cargoManagement.form.customer': '客户名称',
   'page.cargoManagement.form.customerType': '客户类型',
   'page.cargoManagement.form.shippingMark': '唛头',

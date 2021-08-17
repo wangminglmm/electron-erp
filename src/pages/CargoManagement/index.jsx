@@ -6,7 +6,7 @@ import { ModalForm, ProFormText, ProFormSelect, } from '@ant-design/pro-form';
 import AuthTree from '@/components/AuthTree'
 import { dateFormat } from '@/utils/utils'
 import { fetchRoleList, addRole, deleteRole } from './service';
-import { COLUMNS_KEYS, SEARCH_KEYS } from './config';
+import { COLUMNS_KEYS, SEARCH_KEYS, SEARCH_CONFIG } from './config';
 import AddTable from './components/AddTable'
 
 
@@ -54,7 +54,6 @@ const TableList = (props) => {
   const setExport = () => {}
   const setSupplementCostPrice = () => {}
   const setSupplementSellingPrice = () => {}
-
   const handleAdd = async (fields, record) => {
     try {
       await addRole({ ...fields, id: record?.id });
@@ -86,10 +85,12 @@ const TableList = (props) => {
       fixed: 'left',
     },
     ...COLUMNS_KEYS.map(key => {
+      const ohter = SEARCH_CONFIG[key] || {}
       return {
         title: formatMessage({id: `page.cargoManagement.column.${key}`}),
         dataIndex: key,
-        hideInSearch: !SEARCH_KEYS.includes(key)
+        hideInSearch: true,
+        ...ohter
       }
     }),
     {
@@ -139,8 +140,8 @@ const TableList = (props) => {
         <ModalForm
           labelCol={{ span: 4 }}
           wrapperCol={{ span: 20 }}
-          title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.common.column.operate.add'})}
-          width="1600px"
+          title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.cargoManagement.operate.add'})}
+          width="1200px"
           layout="horizontal"
           labelWidth="auto"
           visible={showEditModal}

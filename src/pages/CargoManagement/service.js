@@ -5,6 +5,21 @@ export async function fetchRoleList(params) {
     params,
   });
 }
+
+// 获取地区列表
+export async function getAreaList(params) {
+  return request('/area', {
+    params,
+  });
+}
+
+// 获取客户列表
+export async function getCustomerList(params) {
+  return request('/client', {
+    params,
+  });
+}
+
 // 编辑传入id
 export async function addRole(params) {
   return request('/rbac/createRole', {
