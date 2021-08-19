@@ -15,6 +15,7 @@ const TableList = (props) => {
   const [showEditModal, setShowEditModal] = useState(false);
   const actionRef = useRef();
   const formRef = useRef();
+  const tableRef = useRef();
   const [currentRow, setCurrentRow] = useState();
   // 操作配置
   const OPERATE_CONFIG = {
@@ -147,12 +148,13 @@ const TableList = (props) => {
           destroyOnClose
           formRef={formRef}
           onFinish={async (value) => {
-            const success = await handleAdd(value, currentRow);
-            if (success) {
-              setShowEditModal(false);
-              actionRef.current?.reload();
-              formRef.current?.resetFields()
-            }
+            console.log(tableRef.current)
+            // const success = await handleAdd(value, currentRow);
+            // if (success) {
+            //   setShowEditModal(false);
+            //   actionRef.current?.reload();
+            //   formRef.current?.resetFields()
+            // }
           }}
           initialValues={{
             name: currentRow?.name,
@@ -160,7 +162,7 @@ const TableList = (props) => {
             ids: currentRow?.permission_ids,
           }}
         >
-          <AddTable></AddTable>
+          <AddTable ref={tableRef}></AddTable>
         </ModalForm>
       }
 

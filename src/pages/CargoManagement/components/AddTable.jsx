@@ -1,12 +1,13 @@
 import { Button, message, Modal, Tree, Form, Divider, Input } from 'antd';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { connect, useIntl, Dispatch } from "umi";
 import ProTable from '@ant-design/pro-table';
 import ProForm, { ModalForm, ProFormText, ProFormSelect, ProFormDatePicker, ProFormTextArea } from '@ant-design/pro-form';
 import { COLUMNS_KEYS, SEARCH_KEYS, requestAreaList } from '../config';
 import { PlusOutlined } from '@ant-design/icons';
-import { getCustomerList, fetchRoleList, addRole, deleteRole } from '../service';
+import { getCustomerList, addRole, deleteRole } from '../service';
 import { useHistory } from 'umi';
+import moment from 'moment';
 
 const TableList = (props) => {
   const [form] = Form.useForm();
@@ -14,12 +15,14 @@ const TableList = (props) => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [currentRow, setCurrentRow] = useState();
   const [selectCustomer, setSelectCustomer] = useState();
+  const [tableData, setTableData] = useState([]);
   const actionRef = useRef();
   const formRef = useRef();
   const history = useHistory();
   const OPERATE_CONFIG = {
     'page.cargoManagement.operate.addGoods': {
       func: () => {
+        setCurrentRow(false)
         setShowEditModal(true)
       }
     },
@@ -30,7 +33,6 @@ const TableList = (props) => {
       func: () => {}
     }
   }
-  const handleDelete = () => {}
   // 获取客户列表
   const requestCustomerList = async () => {
     const data = await getCustomerList()
@@ -38,6 +40,37 @@ const TableList = (props) => {
       return { ...item, label: item.name, value: item.id}
     })
   }
+  // 编辑列表
+  const editTableList = (value) => {
+    if (currentRow) {
+      const index = tableData.findIndex(v => v.id === currentRow.id)
+      let newTableData = JSON.parse(JSON.stringify(tableData))
+      newTableData.splice(index, 1, {...currentRow, ...value})
+      setTableData(newTableData)
+      message.success(formatMessage({id: 'page.common.operate.editSuccess'}));
+    } else {
+      setTableData([...tableData, {
+        ...value,
+        id: moment().format()
+      }])
+      message.success(formatMessage({id: 'page.common.operate.addSuccess'}));
+    }
+  }
+  // 删除
+  const deleteTableList = (value) => {
+    Modal.confirm({
+      title: formatMessage({id: 'page.common.confirm.delete'}),
+      onOk: async () => {
+        const index = tableData.findIndex(v => v.id === value.id)
+        let newTableData = JSON.parse(JSON.stringify(tableData))
+        newTableData.splice(index, 1)
+        setTableData(newTableData)
+        message.success(formatMessage({id: 'page.common.operate.deleteSuccess'}));
+        actionRef.current?.reload()
+      },
+    });
+  }
+
   const columns = [
     {
       dataIndex: 'index',
@@ -64,12 +97,14 @@ const TableList = (props) => {
             setCurrentRow(record)
             setTimeout(() => {
               setShowEditModal(true)
-            }, 0);
+            })
           }}
         >
           {formatMessage({id: 'page.common.column.operate.edit'})}
         </a>,
-        <a key="delete" onClick={() => handleDelete(record)}>
+        <a key="delete" onClick={() => {
+          deleteTableList(record)
+        }}>
           {formatMessage({id: 'page.common.column.operate.delete'})}
         </a>,
       ],
@@ -142,7 +177,14 @@ const TableList = (props) => {
             </Button>
           })
         }}
-        request={(params, sorter, filter) => fetchRoleList({ ...params, sorter, filter })}
+        request={async () => {
+          console.log(tableData)
+          return {
+            data: tableData,
+            success: true,
+            total: tableData.length
+          }
+        }}
         columns={columns}
       />
       {
@@ -157,17 +199,14 @@ const TableList = (props) => {
           destroyOnClose
           formRef={formRef}
           onFinish={async (value) => {
-            const success = await handleAdd(value, currentRow);
-            if (success) {
-              setShowEditModal(false);
-              actionRef.current?.reload();
-              formRef.current?.resetFields()
-            }
+            editTableList(value)
+            setShowEditModal(false)
+            actionRef.current?.reload()
+            formRef.current?.resetFields()
           }}
           initialValues={{
-            name: currentRow?.name,
-            description: currentRow?.description,
-            ids: currentRow?.permission_ids,
+            tabulateDate: currentRow?.tabulateDate,
+            client_code: currentRow?.client_code,
           }}
         >
           <ProForm.Group>
