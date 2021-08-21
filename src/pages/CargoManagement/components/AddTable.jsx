@@ -9,7 +9,7 @@ import { getCustomerList, addRole, deleteRole } from '../service';
 import { useHistory } from 'umi';
 import moment from 'moment';
 
-const TableList = (props) => {
+const AddTable = (props) => {
   const [form] = Form.useForm();
   const { formatMessage } = useIntl();
   const [showEditModal, setShowEditModal] = useState(false);
@@ -569,4 +569,4 @@ const TableList = (props) => {
   );
 };
 
-export default TableList;
+export default AddTable;

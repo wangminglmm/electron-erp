@@ -17,6 +17,7 @@ const TableList = (props) => {
   const formRef = useRef();
   const tableRef = useRef();
   const [currentRow, setCurrentRow] = useState();
+  const [callback, setcallback] = useState();
   // 操作配置
   const OPERATE_CONFIG = {
     'page.cargoManagement.operate.add': { // 新增
@@ -78,6 +79,7 @@ const TableList = (props) => {
       }
     })
   }
+
   const columns = [
     {
       dataIndex: 'index',
@@ -138,17 +140,12 @@ const TableList = (props) => {
       />
       {
         showEditModal &&
-        <ModalForm
+        <Modal
           title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.cargoManagement.operate.add'})}
           width="1200px"
           layout="horizontal"
-          labelWidth="auto"
           visible={showEditModal}
-          onVisibleChange={setShowEditModal}
-          destroyOnClose
-          formRef={formRef}
-          onFinish={async (value) => {
-            console.log(tableRef.current)
+          onOk={async (value) => {
             // const success = await handleAdd(value, currentRow);
             // if (success) {
             //   setShowEditModal(false);
@@ -156,14 +153,9 @@ const TableList = (props) => {
             //   formRef.current?.resetFields()
             // }
           }}
-          initialValues={{
-            name: currentRow?.name,
-            description: currentRow?.description,
-            ids: currentRow?.permission_ids,
-          }}
         >
-          <AddTable ref={tableRef}></AddTable>
-        </ModalForm>
+          <AddTable></AddTable>
+        </Modal>
       }
 
     </div>
