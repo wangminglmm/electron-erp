@@ -32,7 +32,8 @@ app.on('ready', async () => {
   if (isDevelopment) {
     // Install React Devtools
     try {
-      await installExtension(REACT_DEVELOPER_TOOLS);
+      // 开发环境需要注释掉，打包的时候开启
+      // await installExtension(REACT_DEVELOPER_TOOLS);
     } catch (e) {
       console.error('React Devtools failed to install:', e.toString())
     }

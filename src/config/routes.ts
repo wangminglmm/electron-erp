@@ -43,7 +43,7 @@ export const routes: RoutesDataItem[] = [
           {
             title: '',
             path: '/',
-            redirect: '/home',
+            redirect: '/system-management/backstage-administrator',
           },
           getNotFoundRoute(),
         ],
