@@ -41,6 +41,10 @@ export interface SettingsType {
    * 404 模板路径
    */
   notFoundComponent: string;
+  /**
+   * 404 货物管理模板路径
+   */
+  downloadUrl: string
 }
 
 const settings: SettingsType = {
@@ -56,6 +60,7 @@ const settings: SettingsType = {
   ],
   iconfontUrl: [],
   notFoundComponent: '@/pages/404',
+  downloadUrl: 'http://120.78.179.163:8888/static/excel/orders.xls'
 };
 
 export default settings;

@@ -1,4 +1,4 @@
-import { Button, message, Modal, Tree, Form, Divider, Input } from 'antd';
+import { Button, message, Modal, Tree, Form, Divider, Input, Upload } from 'antd';
 import React, {
   useState,
   useRef,
@@ -19,6 +19,7 @@ import ProForm, {
 import { COLUMNS_KEYS, SEARCH_KEYS, SEARCH_CONFIG, requestAreaList } from '../config';
 import { PlusOutlined } from '@ant-design/icons';
 import { getCustomerList, getDownloadUrl} from '../service';
+import settings from '@/config/settings';
 import { useHistory } from 'umi';
 import moment from 'moment';
 
@@ -48,9 +49,18 @@ const AddTable = forwardRef((props, ref) => {
     },
     'page.cargoManagement.operate.download': {
       func: () => {
-        download()
+        window.open(settings.downloadUrl)
       },
     },
+  };
+  const uploadProps = {
+    action: '/oredrs/import',
+    showUploadList: false,
+    onChange: (info) => {
+      console.log(info)
+      if(info.file.status === 'done') {
+      }
+    }
   };
   // 获取客户列表
   const requestCustomerList = async () => {
@@ -94,9 +104,6 @@ const AddTable = forwardRef((props, ref) => {
       },
     });
   };
-  const download = () => {
-    const url = getDownloadUrl()
-  }
   const columns = [
     {
       dataIndex: 'index',
@@ -202,6 +209,15 @@ const AddTable = forwardRef((props, ref) => {
         toolBarRender={() => {
           return Object.keys(OPERATE_CONFIG).map(key => {
             return (
+              key.includes('import') ?
+              <Upload {...uploadProps}>
+                 <Button
+                    type="primary"
+                    key="primary"
+                  >
+                    {formatMessage({ id: key })}
+                  </Button>
+              </Upload> :
               <Button
                 type="primary"
                 key="primary"

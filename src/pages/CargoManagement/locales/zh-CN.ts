@@ -32,7 +32,7 @@ export default {
   'page.cargoManagement.column.unit_price': '单价',
   'page.cargoManagement.column.desc': '备注',
   'page.cargoManagement.column.status': '状态',
-  'page.cargoManagement.column.infor': '订单信息',
+  'page.cargoManagement.column.complete': '订单信息',
 
   // 操作字段
   'page.cargoManagement.operate.add': '新增货物信息',
@@ -67,8 +67,8 @@ export default {
   'page.cargoManagement.options.delivery_method_2': '转运',
   'page.cargoManagement.options.payment_method_1': '国内付款',
   'page.cargoManagement.options.payment_method_2': '国外付款',
-  'page.cargoManagement.options.infor_1': '待完善',
-  'page.cargoManagement.options.infor_2': '已完善',
+  'page.cargoManagement.options.complete_1': '待完善',
+  'page.cargoManagement.options.complete_2': '已完善',
   'page.cargoManagement.options.agent_0': '客户',
   'page.cargoManagement.options.agent_1': '代理',
   'page.cargoManagement.options.charge_method_1': '重量',

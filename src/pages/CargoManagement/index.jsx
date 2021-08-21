@@ -1,4 +1,4 @@
-import { Button, message, Modal, Tree, Form } from 'antd';
+import { Button, message, Modal, Tree, Form, Checkbox } from 'antd';
 import React, { useState, useRef } from 'react';
 import { connect, useIntl, Dispatch } from "umi";
 import ProTable from '@ant-design/pro-table';
@@ -18,13 +18,16 @@ import AddTable from './components/AddTable'
 
 
 const TableList = (props) => {
+  const CheckboxGroup = Checkbox.Group;
   const { formatMessage } = useIntl();
   const [showEditModal, setShowEditModal] = useState(false);
+  const [currentRow, setCurrentRow] = useState();
+  const [showExportModal, setShowExportModal] = useState(false);
+  const [checkedList, setCheckedList] = useState(false);
   const actionRef = useRef();
   const formRef = useRef();
   const addTableRef = useRef();
-  const [currentRow, setCurrentRow] = useState();
-  const [callback, setcallback] = useState();
+
   // 操作配置
   const OPERATE_CONFIG = {
     'page.cargoManagement.operate.add': { // 新增
@@ -45,7 +48,8 @@ const TableList = (props) => {
     },
     'page.common.column.operate.export': { // 导出
       func: () => {
-        setExport()
+        console.log(111)
+        setShowExportModal(true)
       }
     },
     'page.cargoManagement.operate.supplementCostPrice': { // 补充成本价
@@ -86,6 +90,7 @@ const TableList = (props) => {
       return false;
     }
   }
+  // 删除
   const handleDelete = (record) => {
     Modal.confirm({
       title: formatMessage({id: 'page.common.confirm.delete'}),
@@ -685,7 +690,30 @@ const TableList = (props) => {
             : <AddTable ref={addTableRef}></AddTable>}
         </ModalForm>
       }
-
+      {
+        showExportModal &&
+        <Modal
+          title={formatMessage({id: 'page.common.column.operate.edit'})}
+          width='800px'
+          layout="horizontal"
+          visible={showExportModal}
+          formRef={formRef}
+          onOk={() => {}}
+          onCancel={() => {
+            setShowExportModal(false)
+          }}
+          >
+          <CheckboxGroup
+            options={COLUMNS_KEYS.map(key => {
+              return {
+                label: formatMessage({id: `page.cargoManagement.column.${key}`}),
+                value: key
+              }
+            })}
+            value={checkedList}
+            onChange={list => setCheckedList(list)} />
+        </Modal>
+      }
     </div>
   );
 };

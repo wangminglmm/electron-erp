@@ -7,7 +7,7 @@ export const COLUMNS_KEYS = [
   'departure', 'destination', 'delivery_method', 'forward_company', 'recipient_info',
   'product_name', 'category_id', 'weight', 'volume', 'density', 'item_count', 'package_count',
   'charge_method', 'product_value', 'insurance_fee', 'check_fee', 'pack_method', 'pack_fee',
-  'advance_fee', 'amount', 'payment_method', 'total_payment', 'unit_price', 'desc', 'status', 'infor'
+  'advance_fee', 'amount', 'payment_method', 'total_payment', 'unit_price', 'desc', 'status', 'complete'
 ]
 
 // 查询字段配置
@@ -23,13 +23,13 @@ export const SEARCH_CONFIG = () => {
     'status': {
       hideInSearch: false,
       valueEnum: {
-        '1': {
+        '0': {
           text: formatMessage({id: 'page.cargoManagement.options.status_1'}),
         },
-        '2': {
+        '1': {
           text: formatMessage({id: 'page.cargoManagement.options.status_2'}),
         },
-        '3': {
+        '2': {
           text: formatMessage({id: 'page.cargoManagement.options.status_3'}),
         },
       },
@@ -122,14 +122,14 @@ export const SEARCH_CONFIG = () => {
         }
       }
     },
-    'infor': {
+    'complete': {
       hideInSearch: false,
       valueEnum: {
         '1': {
-          text: formatMessage({id: 'page.cargoManagement.options.infor_1'}),
+          text: formatMessage({id: 'page.cargoManagement.options.complete_1'}),
         },
         '2': {
-          text: formatMessage({id: 'page.cargoManagement.options.infor_2'}),
+          text: formatMessage({id: 'page.cargoManagement.options.complete_2'}),
         }
       },
     }
