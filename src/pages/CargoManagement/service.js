@@ -1,8 +1,10 @@
 import request from '@/utils/request';
 
-export async function fetchRoleList(params) {
-  return request('/rbac/getRoleList', {
-    params,
+// 获取货物列表
+export async function fetchCargoList(params) {
+  return request('/orders/', {
+    method: 'POST',
+    data: params,
   });
 }
 
@@ -20,17 +22,35 @@ export async function getCustomerList(params) {
   });
 }
 
-// 编辑传入id
-export async function addRole(params) {
-  return request('/rbac/createRole', {
+
+
+// 新增
+export async function addData(params) {
+  return request('/orders/saveAll', {
     method: 'POST',
-    data: { ...params },
+    data: params,
   });
 }
 
-export async function deleteRole(params) {
-  return request('/rbac/delRole', {
+// 编辑
+export async function editData(params) {
+  return request('/orders/save', {
     method: 'POST',
-    data: { ...params },
+    data: params,
+  });
+}
+// 删除
+export async function deleteData(params) {
+  return request('/orders/del', {
+    method: 'POST',
+    data: params,
+  });
+}
+
+// 获取下载模版地址
+export async function getDownloadUrl(params) {
+  return request('/static/excel/orders.xls', {
+    method: 'POST',
+    data: {},
   });
 }

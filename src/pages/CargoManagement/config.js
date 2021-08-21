@@ -3,11 +3,12 @@ import { useIntl } from "umi";
 
 // 列表字段
 export const COLUMNS_KEYS = [
-  'name', 'phone', 'shippingMark', 'customerType', 'tabulateDate', 'client_code', 'transport',
-  'departure', 'destination', 'forward_company', 'recipient_info', 'date',
-  'delivery_method', 'product_name', 'category_id', 'item_count', 'package_count', 'weight',
-  'volume', 'density', 'insurance_fee', 'check_fee', 'pack_method', 'pack_fee', 'amount',
-  'advance_fee', 'payment_method', 'total_payment', 'desc', 'state']
+  'name', 'phone', 'mark', 'agent', 'date', 'client_code', 'transport',
+  'departure', 'destination', 'delivery_method', 'forward_company', 'recipient_info',
+  'product_name', 'category_id', 'weight', 'volume', 'density', 'item_count', 'package_count',
+  'charge_method', 'product_value', 'insurance_fee', 'check_fee', 'pack_method', 'pack_fee',
+  'advance_fee', 'amount', 'payment_method', 'total_payment', 'unit_price', 'desc', 'status', 'infor'
+]
 
 // 查询字段配置
 export const SEARCH_CONFIG = () => {
@@ -16,36 +17,22 @@ export const SEARCH_CONFIG = () => {
     'name': {
       hideInSearch: false
     },
-    'shippingMark': {
+    'mark': {
       hideInSearch: false
     },
-    'tabulateDate': {
-      hideInSearch: false,
-      valueType: 'dateRange',
-      search: {
-        transform: (value) => ({
-          startTime: value[0],
-          endTime: value[1],
-        }),
-      }
-    },
-    'state': {
+    'status': {
       hideInSearch: false,
       valueEnum: {
         '1': {
-          text: formatMessage({id: 'page.cargoManagement.options.state_1'}),
+          text: formatMessage({id: 'page.cargoManagement.options.status_1'}),
         },
         '2': {
-          text: formatMessage({id: 'page.cargoManagement.options.state_2'}),
+          text: formatMessage({id: 'page.cargoManagement.options.status_2'}),
         },
         '3': {
-          text: formatMessage({id: 'page.cargoManagement.options.state_3'}),
+          text: formatMessage({id: 'page.cargoManagement.options.status_3'}),
         },
       },
-    },
-    'date': {
-      hideInSearch: false,
-      valueType: 'date',
     },
     'category_id': {
       hideInSearch: false,
@@ -104,6 +91,47 @@ export const SEARCH_CONFIG = () => {
     },
     'forward_company': {
       hideInSearch: false
+    },
+    'charge_method': {
+      valueEnum: {
+        '1': {
+          text: formatMessage({id: 'page.cargoManagement.options.charge_method_1'}),
+        },
+        '2': {
+          text: formatMessage({id: 'page.cargoManagement.options.charge_method_2'}),
+        }
+      }
+    },
+    'delivery_method': {
+      valueEnum: {
+        '1': {
+          text: formatMessage({id: 'page.cargoManagement.options.delivery_method_1'}),
+        },
+        '2': {
+          text: formatMessage({id: 'page.cargoManagement.options.delivery_method_2'}),
+        }
+      }
+    },
+    'payment_method': {
+      valueEnum: {
+        '1': {
+          text: formatMessage({id: 'page.cargoManagement.options.payment_method_1'}),
+        },
+        '2': {
+          text: formatMessage({id: 'page.cargoManagement.options.payment_method_2'}),
+        }
+      }
+    },
+    'infor': {
+      hideInSearch: false,
+      valueEnum: {
+        '1': {
+          text: formatMessage({id: 'page.cargoManagement.options.infor_1'}),
+        },
+        '2': {
+          text: formatMessage({id: 'page.cargoManagement.options.infor_2'}),
+        }
+      },
     }
   }
 }
@@ -111,7 +139,7 @@ export const SEARCH_CONFIG = () => {
 export const requestAreaList = async () => {
   const data = await getAreaList()
   return data.data.data.map(item => {
-    return { label: item.area, value: item.id}
+    return { label: item.area, value: item.area}
   })
 }
 
