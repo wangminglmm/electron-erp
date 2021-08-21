@@ -54,3 +54,13 @@ export async function getDownloadUrl(params) {
     data: {},
   });
 }
+
+// 导入
+
+export async function importExcel(formData) {
+  return request('/orders/import', {
+    method: 'POST',
+    requestType: 'form',
+    body: formData
+  })
+}

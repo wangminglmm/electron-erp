@@ -18,7 +18,7 @@ import ProForm, {
 } from '@ant-design/pro-form';
 import { COLUMNS_KEYS, SEARCH_KEYS, SEARCH_CONFIG, requestAreaList } from '../config';
 import { PlusOutlined } from '@ant-design/icons';
-import { getCustomerList, getDownloadUrl} from '../service';
+import { getCustomerList, getDownloadUrl, importExcel} from '../service';
 import settings from '@/config/settings';
 import { useHistory } from 'umi';
 import moment from 'moment';
@@ -54,12 +54,15 @@ const AddTable = forwardRef((props, ref) => {
     },
   };
   const uploadProps = {
-    action: '/oredrs/import',
+    action: settings.apiDomain + API_HOST + '/oredrs/import',
     showUploadList: false,
-    onChange: (info) => {
-      console.log(info)
-      if(info.file.status === 'done') {
-      }
+    customRequest: async (data) => {
+      const formData = new FormData();
+      formData.append('excel', data.file);
+      const {data: list} = await importExcel(formData)
+      console.log(list)
+      setTableData([...tableData, ...list])
+      actionRef.current?.reload();
     }
   };
   // 获取客户列表

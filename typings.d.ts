@@ -20,3 +20,4 @@ declare module '@ckeditor/ckeditor5-build-decoupled-document';
 
 // api接口域名
 declare const API_HOST: string;
+declare const API_DOMAIN: string;

@@ -43,6 +43,7 @@ export default {
   'page.cargoManagement.operate.addGoods': '添加货物信息',
   'page.cargoManagement.operate.import': '导入excel',
   'page.cargoManagement.operate.download': '下载模版',
+  'page.cargoManagement.operate.completeOrderInfo': '完善订单信息',
 
   // form字段
   'page.cargoManagement.form.required': '为必填项',
@@ -67,8 +68,8 @@ export default {
   'page.cargoManagement.options.delivery_method_2': '转运',
   'page.cargoManagement.options.payment_method_1': '国内付款',
   'page.cargoManagement.options.payment_method_2': '国外付款',
-  'page.cargoManagement.options.complete_1': '待完善',
-  'page.cargoManagement.options.complete_2': '已完善',
+  'page.cargoManagement.options.complete_0': '待完善',
+  'page.cargoManagement.options.complete_1': '已完善',
   'page.cargoManagement.options.agent_0': '客户',
   'page.cargoManagement.options.agent_1': '代理',
   'page.cargoManagement.options.charge_method_1': '重量',

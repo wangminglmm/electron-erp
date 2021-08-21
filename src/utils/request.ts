@@ -93,7 +93,7 @@ const errorHandler = (error: {
 
 const userAgent = navigator.userAgent.toLowerCase()
 const isElectron = userAgent.indexOf(' electron/') > -1
-const host = isElectron ? 'http://120.78.179.163:8888' : ''
+const host = isElectron ? settings.apiDomain : ''
 const request = extend({
   errorHandler, // 默认错误处理
   credentials: 'same-origin', // 默认请求是否带上cookie

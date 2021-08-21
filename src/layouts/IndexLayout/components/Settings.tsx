@@ -63,6 +63,7 @@ const Settings: React.FC<SettingsProps> = ({
           textAlign: 'center',
           cursor: 'pointer',
           borderRadius: '5px 0 0 5px',
+          zIndex: 10
         }}
       >
         <SettingOutlined style={{ fontSize: '20px', color: '#fcfcfc' }} />

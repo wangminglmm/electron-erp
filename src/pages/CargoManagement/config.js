@@ -125,11 +125,11 @@ export const SEARCH_CONFIG = () => {
     'complete': {
       hideInSearch: false,
       valueEnum: {
+        '0': {
+          text: formatMessage({id: 'page.cargoManagement.options.complete_0'}),
+        },
         '1': {
           text: formatMessage({id: 'page.cargoManagement.options.complete_1'}),
-        },
-        '2': {
-          text: formatMessage({id: 'page.cargoManagement.options.complete_2'}),
         }
       },
     }

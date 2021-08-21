@@ -52,16 +52,16 @@ const TableList = (props) => {
         setShowExportModal(true)
       }
     },
-    'page.cargoManagement.operate.supplementCostPrice': { // 补充成本价
-      func: () => {
-        setSupplementCostPrice()
-      }
-    },
-    'page.cargoManagement.operate.supplementSellingPrice': { // 补充卖价
-      func: () => {
-        setSupplementSellingPrice()
-      }
-    }
+    // 'page.cargoManagement.operate.supplementCostPrice': { // 补充成本价
+    //   func: () => {
+    //     setSupplementCostPrice()
+    //   }
+    // },
+    // 'page.cargoManagement.operate.supplementSellingPrice': { // 补充卖价
+    //   func: () => {
+    //     setSupplementSellingPrice()
+    //   }
+    // }
   }
   const setExWarehouse = () => {}
   const setReceiving = () => {}
@@ -137,8 +137,23 @@ const TableList = (props) => {
       title: formatMessage({id: 'page.common.column.operate'}),
       valueType: 'option',
       fixed: 'right',
-      width: 100,
+      width: 200,
       render: (text, record, _, action) => [
+        <a
+          key="completeOrderInfo"
+          disabled={record.complete == '1'}
+          onClick={() => {
+            if (record.complete == '1') {
+              return
+            }
+            setCurrentRow(record)
+            setTimeout(() => {
+              setShowEditModal(true)
+            }, 0);
+          }}
+        >
+          {formatMessage({id: 'page.cargoManagement.operate.completeOrderInfo'})}
+        </a>,
         <a
           key="editable"
           onClick={() => {
