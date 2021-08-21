@@ -47,7 +47,9 @@ export default {
 
   // form字段
   'page.cargoManagement.form.required': '为必填项',
-  'page.common.confirm.cancel': '是否取消保存当前信息',
+  'page.cargoManagement.confirm.cancel': '是否取消保存当前信息',
+  'page.cargoManagement.title.export': '选择导出字段',
+  'page.cargoManagement.button.export': '立即导出',
 
   // 枚举字段
   'page.cargoManagement.options.status_1': '已入库',

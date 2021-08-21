@@ -12,7 +12,7 @@ import ProForm, {
 } from '@ant-design/pro-form';
 import AuthTree from '@/components/AuthTree'
 import { dateFormat } from '@/utils/utils'
-import { fetchCargoList, addData, editData, deleteData } from './service';
+import { fetchCargoList, addData, editData, deleteData, exportData } from './service';
 import { COLUMNS_KEYS, SEARCH_KEYS, SEARCH_CONFIG, requestAreaList } from './config';
 import AddTable from './components/AddTable'
 
@@ -24,6 +24,7 @@ const TableList = (props) => {
   const [currentRow, setCurrentRow] = useState();
   const [showExportModal, setShowExportModal] = useState(false);
   const [checkedList, setCheckedList] = useState(false);
+  const [tableParams, setTableParams] = useState({});
   const actionRef = useRef();
   const formRef = useRef();
   const addTableRef = useRef();
@@ -48,7 +49,6 @@ const TableList = (props) => {
     },
     'page.common.column.operate.export': { // 导出
       func: () => {
-        console.log(111)
         setShowExportModal(true)
       }
     },
@@ -65,7 +65,7 @@ const TableList = (props) => {
   }
   const setExWarehouse = () => {}
   const setReceiving = () => {}
-  const setExport = () => {}
+
   const setSupplementCostPrice = () => {}
   const setSupplementSellingPrice = () => {}
   // 新增
@@ -105,6 +105,17 @@ const TableList = (props) => {
     })
   }
 
+  // 导出
+  const setExport = async () => {
+    const fields = checkedList.reduce((obj, key) => {
+      obj[key] = formatMessage({id: `page.cargoManagement.column.${key}`})
+      return obj
+    }, {})
+    let res = await exportData({...tableParams, fields: fields})
+    if (res?.data?.link) {
+      window.open(res.data.link)
+    }
+  }
   const columns = [
     {
       dataIndex: 'index',
@@ -188,11 +199,13 @@ const TableList = (props) => {
           })
         }}
         request={(params, sorter, filter) =>
-          fetchCargoList({ ...params, sorter, filter }).then(({ data }) => ({
-            total: data.total,
-            data: data.data
-          }))
-        }
+          fetchCargoList({ ...params, sorter, filter }).then(({ data }) => {
+            setTableParams(params)
+            return {
+              total: data.total,
+              data: data.data
+            }
+        })}
         columns={columns}
       />
       {
@@ -206,7 +219,7 @@ const TableList = (props) => {
           modalProps= {{
             onCancel:() => {
               Modal.confirm({
-                title: formatMessage({ id: 'page.common.confirm.cancel' }),
+                title: formatMessage({ id: 'page.cargoManagement.confirm.cancel' }),
                 onOk: async () => {
                   setShowEditModal(false)
                 },
@@ -708,12 +721,16 @@ const TableList = (props) => {
       {
         showExportModal &&
         <Modal
-          title={formatMessage({id: 'page.common.column.operate.edit'})}
+          title={formatMessage({id: 'page.cargoManagement.title.export'})}
           width='800px'
           layout="horizontal"
           visible={showExportModal}
           formRef={formRef}
-          onOk={() => {}}
+          okText={formatMessage({id: 'page.cargoManagement.button.export'})}
+          onOk={() => {
+            setExport()
+            setShowExportModal(false)
+          }}
           onCancel={() => {
             setShowExportModal(false)
           }}

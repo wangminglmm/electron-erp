@@ -47,6 +47,14 @@ export async function deleteData(params) {
   });
 }
 
+// 删除
+export async function exportData(params) {
+  return request('/orders/export', {
+    method: 'POST',
+    data: params,
+  });
+}
+
 // 获取下载模版地址
 export async function getDownloadUrl(params) {
   return request('/static/excel/orders.xls', {
