@@ -3,7 +3,7 @@ import { useIntl } from "umi";
 
 // 列表字段
 export const COLUMNS_KEYS = [
-  'name', 'phone', 'mark', 'agent', 'date', 'client_code', 'transport',
+  'client.name', 'client.phone', 'client.mark', 'client.agent', 'date', 'client_code', 'transport',
   'departure', 'destination', 'delivery_method', 'forward_company', 'recipient_info',
   'product_name', 'category_id', 'weight', 'volume', 'density', 'item_count', 'package_count',
   'charge_method', 'product_value', 'insurance_fee', 'check_fee', 'pack_method', 'pack_fee',
@@ -14,10 +14,13 @@ export const COLUMNS_KEYS = [
 export const SEARCH_CONFIG = () => {
   const { formatMessage } = useIntl();
   return {
-    'name': {
+    'client.name': {
       hideInSearch: false
     },
-    'mark': {
+    'client.phone': {
+      hideInSearch: false
+    },
+    'client.mark': {
       hideInSearch: false
     },
     'status': {

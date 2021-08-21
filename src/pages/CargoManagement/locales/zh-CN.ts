@@ -1,9 +1,9 @@
 export default {
   // 列表
-  'page.cargoManagement.column.name': '客户名称',
-  'page.cargoManagement.column.phone': '电话',
-  'page.cargoManagement.column.mark': '唛头',
-  'page.cargoManagement.column.agent': '客户类型',
+  'page.cargoManagement.column.client.name': '客户名称',
+  'page.cargoManagement.column.client.phone': '电话',
+  'page.cargoManagement.column.client.mark': '唛头',
+  'page.cargoManagement.column.client.agent': '客户类型',
   'page.cargoManagement.column.date': '日期',
   'page.cargoManagement.column.client_code': '票号',
   'page.cargoManagement.column.transport': '运输方式',

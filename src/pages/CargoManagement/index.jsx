@@ -139,7 +139,7 @@ const TableList = (props) => {
       const ohter = SEARCH_CONFIG()[key] || {}
       return {
         title: formatMessage({id: `page.cargoManagement.column.${key}`}),
-        dataIndex: key,
+        dataIndex: key.split('.'),
         hideInSearch: true,
         ...ohter
       }
