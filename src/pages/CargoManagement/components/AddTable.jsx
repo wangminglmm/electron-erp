@@ -289,6 +289,7 @@ const AddTable = forwardRef((props, ref) => {
             formRef.current?.resetFields();
           }}
           initialValues={{
+            ...currentRow
           }}
         >
           <ProForm.Group>
