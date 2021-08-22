@@ -244,7 +244,7 @@ const TableList = (props) => {
           }}
           initialValues={{
             ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).reduce((obj, key) => {
-              obj[key] = currentRow?.[key] + ''
+              obj[key] = currentRow?.[key]
               return obj
             }, {})
           }}
