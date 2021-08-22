@@ -57,7 +57,7 @@ const errorHandler = (error: {
         description: customCodeMessage[code] || res.msg || 'Error',
       });
 
-      if (code === 10002) {
+      if (code === 999) {
         history.replace({
           pathname: '/user/login',
         });

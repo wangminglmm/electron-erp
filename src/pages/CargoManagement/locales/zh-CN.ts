@@ -50,6 +50,7 @@ export default {
   'page.cargoManagement.confirm.cancel': '是否取消保存当前信息',
   'page.cargoManagement.title.export': '选择导出字段',
   'page.cargoManagement.button.export': '立即导出',
+  'page.cargoManagement.button.calc': '计算',
 
   // 枚举字段
   'page.cargoManagement.options.status_1': '已入库',

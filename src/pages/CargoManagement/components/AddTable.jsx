@@ -107,6 +107,33 @@ const AddTable = forwardRef((props, ref) => {
       },
     });
   };
+  // 计算
+  const handleCalc = (type) => {
+    const values= formRef.current.getFieldsValue()
+    const {amount, volume, weight, charge_method, unit_price,
+      check_fee, // 验货费
+      insurance_fee, // 保险费
+      advance_fee, // 垫付费
+      pack_fee, // 打包费
+    } = values
+    console.log(values)
+    if (type == 'amount') {
+      // 总费用
+      let amount = 0
+      if (charge_method == '1') { // 体积
+        amount = unit_price * volume
+      } else {
+        amount = unit_price * weight
+      }
+      formRef.current.setFieldsValue({'amount': amount || 0})
+    } else if (type == 'total_payment') {
+      // 总应付款
+      let total_payment = Number(amount) + Number(check_fee) + Number(insurance_fee)
+      + Number(advance_fee) + Number(pack_fee)
+
+      formRef.current.setFieldsValue({'total_payment': total_payment || 0})
+    }
+  }
   const columns = [
     {
       dataIndex: 'index',
@@ -160,7 +187,7 @@ const AddTable = forwardRef((props, ref) => {
       <Form form={form} layout="inline" name="dynamic_rule">
         <Form.Item
           name="username"
-          label={formatMessage({ id: 'page.cargoManagement.column.name' })}
+          label={formatMessage({ id: 'page.cargoManagement.column.client.name' })}
           rules={[{ required: true }]}
         >
           <ProFormSelect
@@ -189,15 +216,15 @@ const AddTable = forwardRef((props, ref) => {
         </Form.Item>
         <Form.Item>
           <span style={{ marginRight: '20px' }}>
-            {formatMessage({ id: 'page.cargoManagement.column.agent' })}:
+            {formatMessage({ id: 'page.cargoManagement.column.client.agent' })}:
             {selectCustomer?.agent !== undefined ? formatMessage({ id: `page.cargoManagement.options.agent_${selectCustomer?.agent}` }) : ''}
           </span>
           <span style={{ marginRight: '12px' }}>
-            {formatMessage({ id: 'page.cargoManagement.column.mark' })}:
+            {formatMessage({ id: 'page.cargoManagement.column.client.mark' })}:
             {selectCustomer?.mark}
           </span>
           <span>
-            {formatMessage({ id: 'page.cargoManagement.column.phone' })}:
+            {formatMessage({ id: 'page.cargoManagement.column.client.phone' })}:
             {selectCustomer?.phone}
           </span>
         </Form.Item>
@@ -583,6 +610,15 @@ const AddTable = forwardRef((props, ref) => {
           </ProForm.Group>
           <ProForm.Group>
             <ProFormText
+              width="150px"
+              name="unit_price"
+              label={formatMessage({
+                id: 'page.cargoManagement.column.unit_price',
+              })}
+            />
+          </ProForm.Group>
+          <ProForm.Group>
+            <ProFormText
               rules={[
                 {
                   required: true,
@@ -664,11 +700,16 @@ const AddTable = forwardRef((props, ref) => {
                   required: true,
                 },
               ]}
-              width="150px"
+              width="300px"
               name="amount"
               label={formatMessage({
                 id: 'page.cargoManagement.column.amount',
               })}
+              fieldProps={
+                {addonAfter: <Button type="link" onClick={() => handleCalc('amount')}>{formatMessage({
+                  id: 'page.cargoManagement.button.calc',
+                })}</Button>}
+              }
             />
             <ProFormSelect
               rules={[
@@ -698,26 +739,24 @@ const AddTable = forwardRef((props, ref) => {
                 },
               ]}
             />
+            </ProForm.Group>
+            <ProForm.Group>
             <ProFormText
               rules={[
                 {
                   required: true,
                 },
               ]}
-              width="150px"
+              width="300px"
               name="total_payment"
               label={formatMessage({
                 id: 'page.cargoManagement.column.total_payment',
               })}
-            />
-          </ProForm.Group>
-          <ProForm.Group>
-            <ProFormText
-              width="150px"
-              name="unit_price"
-              label={formatMessage({
-                id: 'page.cargoManagement.column.unit_price',
-              })}
+              fieldProps={
+                {addonAfter: <Button type="link" onClick={() => handleCalc('total_payment')}>{formatMessage({
+                  id: 'page.cargoManagement.button.calc',
+                })}</Button>}
+              }
             />
           </ProForm.Group>
           <ProForm.Group>
