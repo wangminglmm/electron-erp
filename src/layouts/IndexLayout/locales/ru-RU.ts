@@ -1,12 +1,16 @@
 export default {
-  'index-layout.topmenu.userinfo': '个人信息',
-  'index-layout.topmenu.logout': '退出',
+  'index-layout.topmenu.userinfo': 'Личная информация',
+  'index-layout.topmenu.logout': 'Выход',
 
-  'index-layout.menu.systemManagement': '系统管理-ru',
-  'index-layout.menu.systemManagement.administrator': '用户管理-ru',
-  'index-layout.menu.systemManagement.roleManagement': '角色管理-ru',
+  'index-layout.menu.systemManagement': 'Управление системой-ru',
+  'index-layout.menu.systemManagement.administrator': 'User Management-ru',
+  'index-layout.menu.systemManagement.roleManagement': 'Управление ролями-ru',
 
-  'index-layout.menu.customerManagement': '客户管理-ru',
+  'index-layout.menu.customerManagement': 'Управление клиентами-ru',
+
+  'index-layout.menu.cargoManagement': 'Управление грузами',
+  'index-layout.menu.areaManagement': 'Управление территорией',
+  'index-layout.menu.cargoManagement.list': 'Список грузов',
 
   'index-layout.menu.home': '首页',
   'index-layout.menu.home.workplace': '工作台',

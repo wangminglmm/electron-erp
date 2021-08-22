@@ -1,14 +1,14 @@
 export default {
   // 列表
-  'page.backstageAdministrator.column.userId': '管理ID',
-  'page.backstageAdministrator.column.userName': '管理员',
-  'page.backstageAdministrator.column.mobile': '手机号',
-  'page.backstageAdministrator.column.role': '用户角色',
-  'page.backstageAdministrator.column.status': '账号状态',
-  'page.backstageAdministrator.operate.addAdmin': '新增管理员',
-  'page.backstageAdministrator.operate.editAdmin': '编辑管理员',
+  'page.backstageAdministrator.column.userId': 'Идентификатор администратора',
+  'page.backstageAdministrator.column.userName': 'Администратор',
+  'page.backstageAdministrator.column.mobile': 'Номер мобильного телефона',
+  'page.backstageAdministrator.column.role': 'Роль пользователя',
+  'page.backstageAdministrator.column.status': 'Статус учетной записи',
+  'page.backstageAdministrator.operate.addAdmin': 'Добавить администратора',
+  'page.backstageAdministrator.operate.editAdmin':
+    'Редактировать администратора',
 
-  // form字段
-  'page.backstageAdministrator.field.setPassword': '设置密码',
-
+  // поле формы
+  'page.backstageAdministrator.field.setPassword': 'Установить пароль',
 };

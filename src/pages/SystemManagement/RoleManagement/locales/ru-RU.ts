@@ -1,9 +1,8 @@
 export default {
   // 列表
-  'page.roleManagement.column.name': '角色名称',
-  'page.roleManagement.column.description': '备注',
+  'page.roleManagement.column.name': 'Имя роли',
+  'page.roleManagement.column.description': 'Примечания',
 
-  // form字段
-  'page.backstageAdministrator.field.setPassword': '权限管理',
-
+  // поле формы
+  'page.backstageAdministrator.field.setPassword': 'Управление полномочиями',
 };
