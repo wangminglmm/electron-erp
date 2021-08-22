@@ -12,4 +12,6 @@ export default {
   // перечисление
   'page.common.enum.status.open': 'Нормальный',
   'page.common.enum.status.close': 'Отключить',
+
+  'page.common.confirm.delete': 'Вы уверены, что хотите удалить? ',
 };
