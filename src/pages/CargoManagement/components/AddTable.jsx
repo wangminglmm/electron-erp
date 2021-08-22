@@ -1,4 +1,13 @@
-import { Button, message, Modal, Tree, Form, Divider, Input, Upload } from 'antd';
+import {
+  Button,
+  message,
+  Modal,
+  Tree,
+  Form,
+  Divider,
+  Input,
+  Upload,
+} from 'antd';
 import React, {
   useState,
   useRef,
@@ -14,11 +23,16 @@ import ProForm, {
   ProFormSelect,
   ProFormDatePicker,
   ProFormTextArea,
-  ProFormRadio
+  ProFormRadio,
 } from '@ant-design/pro-form';
-import { COLUMNS_KEYS, SEARCH_KEYS, SEARCH_CONFIG, requestAreaList } from '../config';
+import {
+  COLUMNS_KEYS,
+  SEARCH_KEYS,
+  SEARCH_CONFIG,
+  requestAreaList,
+} from '../config';
 import { PlusOutlined } from '@ant-design/icons';
-import { getCustomerList, getDownloadUrl, importExcel} from '../service';
+import { getCustomerList, getDownloadUrl, importExcel } from '../service';
 import settings from '@/config/settings';
 import { useHistory } from 'umi';
 import moment from 'moment';
@@ -49,21 +63,21 @@ const AddTable = forwardRef((props, ref) => {
     },
     'page.cargoManagement.operate.download': {
       func: () => {
-        window.open(settings.downloadUrl)
+        window.open(settings.downloadUrl);
       },
     },
   };
   const uploadProps = {
     action: settings.apiDomain + API_HOST + '/oredrs/import',
     showUploadList: false,
-    customRequest: async (data) => {
+    customRequest: async data => {
       const formData = new FormData();
       formData.append('excel', data.file);
-      const {data: list} = await importExcel(formData)
-      console.log(list)
-      setTableData([...tableData, ...list])
+      const { data: list } = await importExcel(formData);
+      console.log(list);
+      setTableData([...tableData, ...list]);
       actionRef.current?.reload();
-    }
+    },
   };
   // 获取客户列表
   const requestCustomerList = async () => {
@@ -108,32 +122,42 @@ const AddTable = forwardRef((props, ref) => {
     });
   };
   // 计算
-  const handleCalc = (type) => {
-    const values= formRef.current.getFieldsValue()
-    const {amount, volume, weight, charge_method, unit_price,
+  const handleCalc = type => {
+    const values = formRef.current.getFieldsValue();
+    const {
+      amount,
+      volume,
+      weight,
+      charge_method,
+      unit_price,
       check_fee, // 验货费
       insurance_fee, // 保险费
       advance_fee, // 垫付费
       pack_fee, // 打包费
-    } = values
-    console.log(values)
+    } = values;
+    console.log(values);
     if (type == 'amount') {
       // 总费用
-      let amount = 0
-      if (charge_method == '1') { // 体积
-        amount = unit_price * volume
+      let amount = 0;
+      if (charge_method == '1') {
+        // 体积
+        amount = unit_price * volume;
       } else {
-        amount = unit_price * weight
+        amount = unit_price * weight;
       }
-      formRef.current.setFieldsValue({'amount': amount || 0})
+      formRef.current.setFieldsValue({ amount: amount || 0 });
     } else if (type == 'total_payment') {
       // 总应付款
-      let total_payment = Number(amount) + Number(check_fee) + Number(insurance_fee)
-      + Number(advance_fee) + Number(pack_fee)
+      let total_payment =
+        Number(amount) +
+        Number(check_fee) +
+        Number(insurance_fee) +
+        Number(advance_fee) +
+        Number(pack_fee);
 
-      formRef.current.setFieldsValue({'total_payment': total_payment || 0})
+      formRef.current.setFieldsValue({ total_payment: total_payment || 0 });
     }
-  }
+  };
   const columns = [
     {
       dataIndex: 'index',
@@ -142,7 +166,7 @@ const AddTable = forwardRef((props, ref) => {
       fixed: 'left',
     },
     ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).map(key => {
-      const ohter = SEARCH_CONFIG()[key] || {}
+      const ohter = SEARCH_CONFIG()[key] || {};
       return {
         title: formatMessage({ id: `page.cargoManagement.column.${key}` }),
         dataIndex: key,
@@ -187,7 +211,9 @@ const AddTable = forwardRef((props, ref) => {
       <Form form={form} layout="inline" name="dynamic_rule">
         <Form.Item
           name="username"
-          label={formatMessage({ id: 'page.cargoManagement.column.client.name' })}
+          label={formatMessage({
+            id: 'page.cargoManagement.column.client.name',
+          })}
           rules={[{ required: true }]}
         >
           <ProFormSelect
@@ -217,7 +243,11 @@ const AddTable = forwardRef((props, ref) => {
         <Form.Item>
           <span style={{ marginRight: '20px' }}>
             {formatMessage({ id: 'page.cargoManagement.column.client.agent' })}:
-            {selectCustomer?.agent !== undefined ? formatMessage({ id: `page.cargoManagement.options.agent_${selectCustomer?.agent}` }) : ''}
+            {selectCustomer?.agent !== undefined
+              ? formatMessage({
+                  id: `page.cargoManagement.options.agent_${selectCustomer?.agent}`,
+                })
+              : ''}
           </span>
           <span style={{ marginRight: '12px' }}>
             {formatMessage({ id: 'page.cargoManagement.column.client.mark' })}:
@@ -238,16 +268,13 @@ const AddTable = forwardRef((props, ref) => {
         scroll={{ x: 2300 }}
         toolBarRender={() => {
           return Object.keys(OPERATE_CONFIG).map(key => {
-            return (
-              key.includes('import') ?
+            return key.includes('import') ? (
               <Upload {...uploadProps}>
-                 <Button
-                    type="primary"
-                    key="primary"
-                  >
-                    {formatMessage({ id: key })}
-                  </Button>
-              </Upload> :
+                <Button type="primary" key="primary">
+                  {formatMessage({ id: key })}
+                </Button>
+              </Upload>
+            ) : (
               <Button
                 type="primary"
                 key="primary"
@@ -289,7 +316,7 @@ const AddTable = forwardRef((props, ref) => {
             formRef.current?.resetFields();
           }}
           initialValues={{
-            ...currentRow
+            ...currentRow,
           }}
         >
           <ProForm.Group>
@@ -605,7 +632,7 @@ const AddTable = forwardRef((props, ref) => {
                     id: 'page.cargoManagement.options.charge_method_2',
                   }),
                   value: '2',
-                }
+                },
               ]}
             />
           </ProForm.Group>
@@ -622,7 +649,7 @@ const AddTable = forwardRef((props, ref) => {
             <ProFormText
               rules={[
                 {
-                  required: true,
+                  //required: true,
                 },
               ]}
               width="150px"
@@ -634,7 +661,7 @@ const AddTable = forwardRef((props, ref) => {
             <ProFormText
               rules={[
                 {
-                  required: true,
+                  //required: true,
                 },
               ]}
               width="150px"
@@ -646,7 +673,7 @@ const AddTable = forwardRef((props, ref) => {
             <ProFormText
               rules={[
                 {
-                  required: true,
+                  //required: true,
                 },
               ]}
               width="150px"
@@ -672,7 +699,7 @@ const AddTable = forwardRef((props, ref) => {
             <ProFormText
               rules={[
                 {
-                  required: true,
+                  //required: true,
                 },
               ]}
               width="150px"
@@ -684,7 +711,7 @@ const AddTable = forwardRef((props, ref) => {
             <ProFormText
               rules={[
                 {
-                  required: true,
+                  //required: true,
                 },
               ]}
               width="150px"
@@ -698,7 +725,7 @@ const AddTable = forwardRef((props, ref) => {
             <ProFormText
               rules={[
                 {
-                  required: true,
+                  //required: true,
                 },
               ]}
               width="300px"
@@ -706,16 +733,20 @@ const AddTable = forwardRef((props, ref) => {
               label={formatMessage({
                 id: 'page.cargoManagement.column.amount',
               })}
-              fieldProps={
-                {addonAfter: <Button type="link" onClick={() => handleCalc('amount')}>{formatMessage({
-                  id: 'page.cargoManagement.button.calc',
-                })}</Button>}
-              }
+              fieldProps={{
+                addonAfter: (
+                  <Button type="link" onClick={() => handleCalc('amount')}>
+                    {formatMessage({
+                      id: 'page.cargoManagement.button.calc',
+                    })}
+                  </Button>
+                ),
+              }}
             />
             <ProFormSelect
               rules={[
                 {
-                  required: true,
+                  //required: true,
                 },
               ]}
               width="150px"
@@ -740,12 +771,12 @@ const AddTable = forwardRef((props, ref) => {
                 },
               ]}
             />
-            </ProForm.Group>
-            <ProForm.Group>
+          </ProForm.Group>
+          <ProForm.Group>
             <ProFormText
               rules={[
                 {
-                  required: true,
+                  //required: true,
                 },
               ]}
               width="300px"
@@ -753,11 +784,18 @@ const AddTable = forwardRef((props, ref) => {
               label={formatMessage({
                 id: 'page.cargoManagement.column.total_payment',
               })}
-              fieldProps={
-                {addonAfter: <Button type="link" onClick={() => handleCalc('total_payment')}>{formatMessage({
-                  id: 'page.cargoManagement.button.calc',
-                })}</Button>}
-              }
+              fieldProps={{
+                addonAfter: (
+                  <Button
+                    type="link"
+                    onClick={() => handleCalc('total_payment')}
+                  >
+                    {formatMessage({
+                      id: 'page.cargoManagement.button.calc',
+                    })}
+                  </Button>
+                ),
+              }}
             />
           </ProForm.Group>
           <ProForm.Group>
