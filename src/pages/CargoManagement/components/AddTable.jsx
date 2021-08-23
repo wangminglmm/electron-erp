@@ -267,6 +267,7 @@ const AddTable = forwardRef((props, ref) => {
             {formatMessage({ id: 'page.cargoManagement.column.client.mark' })}:
             {selectCustomer?.mark}
           </span>
+
           <span>
             {formatMessage({ id: 'page.cargoManagement.column.client.phone' })}:
             {selectCustomer?.phone}
