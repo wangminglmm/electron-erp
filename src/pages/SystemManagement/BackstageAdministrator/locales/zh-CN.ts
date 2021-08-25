@@ -10,5 +10,6 @@ export default {
 
   // form字段
   'page.backstageAdministrator.field.setPassword': '设置密码',
+  'page.backstageAdministrator.field.password': '密码',
 
 };

@@ -132,6 +132,7 @@ const IndexLayout: React.FC<IndexLayoutProps> = props => {
     console.log(pathname, menuMap, Object.values(menuMap))
     const isPassed = Object.values(menuMap).find((v) => v.path === pathname)
     console.log(isPassed)
+    console.log(location)
     if (Object.keys(menuMap).length && !isPassed) {
       // TODO
       // history.push('/404')

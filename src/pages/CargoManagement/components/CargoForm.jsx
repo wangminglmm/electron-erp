@@ -103,7 +103,8 @@ const CargoForm = forwardRef((props, ref) => {
   const conversionType = () => {
     const keys = ['transport', 'category_id', 'charge_method', 'payment_method']
     return keys.reduce((obj, key) => {
-      obj[key] = props.currentRow[key] + ''
+      const val = props.currentRow[key]
+      obj[key] = val == undefined ? '' :  `${val}`
       return obj
     }, {})
   }
@@ -239,7 +240,7 @@ const CargoForm = forwardRef((props, ref) => {
             })}
             params={{}}
             valueType="select"
-            request={requestAreaList}
+            request={() => requestAreaList(1)}
           />
           <ProFormSelect
             rules={[
@@ -254,7 +255,7 @@ const CargoForm = forwardRef((props, ref) => {
             })}
             params={{}}
             valueType="select"
-            request={requestAreaList}
+            request={() => requestAreaList(2)}
           />
         </ProForm.Group>
         <ProForm.Group>

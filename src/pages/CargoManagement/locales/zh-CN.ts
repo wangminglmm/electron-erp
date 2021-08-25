@@ -1,6 +1,6 @@
 export default {
   // 列表
-  'page.cargoManagement.column.client.name': '客户名称',
+  'page.cargoManagement.column.client.name': '代理名',
   'page.cargoManagement.column.client.phone': '电话',
   'page.cargoManagement.column.client.mark': '唛头',
   'page.cargoManagement.column.client.agent': '客户类型',
@@ -38,12 +38,18 @@ export default {
   'page.cargoManagement.operate.add': '新增货物信息',
   'page.cargoManagement.operate.exWarehouse': '确认出库',
   'page.cargoManagement.operate.receiving': '确认收货',
+  'page.cargoManagement.operate.settlement': '已结算',
   'page.cargoManagement.operate.supplementCostPrice': '补充成本价',
   'page.cargoManagement.operate.supplementSellingPrice': '补充卖价',
   'page.cargoManagement.operate.addGoods': '添加货物信息',
   'page.cargoManagement.operate.import': '导入excel',
   'page.cargoManagement.operate.download': '下载模版',
   'page.cargoManagement.operate.completeOrderInfo': '完善订单信息',
+
+  // 操作提示
+  'page.cargoManagement.tips.select': '请选择货物',
+  'page.cargoManagement.tips.confirmBatch': '确定要批量操作吗',
+  'page.cargoManagement.tips.batchSuccess': '操作成功',
 
   // form字段
   'page.cargoManagement.form.required': '为必填项',
@@ -56,6 +62,7 @@ export default {
   'page.cargoManagement.options.status_1': '已入库',
   'page.cargoManagement.options.status_2': '已出库',
   'page.cargoManagement.options.status_3': '已到达',
+  'page.cargoManagement.options.status_4': '已结算',
   'page.cargoManagement.options.category_1': '小百货',
   'page.cargoManagement.options.category_2': '大百货',
   'page.cargoManagement.options.category_3': '服装',

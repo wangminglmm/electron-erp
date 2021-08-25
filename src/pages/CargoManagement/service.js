@@ -72,3 +72,12 @@ export async function importExcel(formData) {
     body: formData
   })
 }
+
+// 修改订单状态
+
+export async function saveState(data) {
+  return request('/orders/saveState', {
+    method: 'POST',
+    data: data
+  })
+}

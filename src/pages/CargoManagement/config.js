@@ -3,24 +3,25 @@ import { useIntl } from "umi";
 
 // 列表字段
 export const COLUMNS_KEYS = [
-  'client.name', 'client.phone', 'client.mark', 'client.agent', 'date', 'client_code', 'transport',
-  'departure', 'destination', 'delivery_method', 'forward_company', 'recipient_info',
-  'product_name', 'category_id', 'weight', 'volume', 'density', 'item_count', 'package_count',
+  'status', 'forward_company','client.name', 'date', 'client_code', 'transport',
+  'departure', 'destination', 'delivery_method', 'recipient_info',
+  'product_name', 'category_id', 'weight', 'volume', 'density', 'unit_price', 'item_count', 'package_count',
   'charge_method', 'product_value', 'insurance_fee', 'check_fee', 'pack_method', 'pack_fee',
-  'advance_fee', 'amount', 'payment_method', 'total_payment', 'unit_price', 'desc', 'status', 'complete'
+  'advance_fee', 'amount', 'payment_method', 'total_payment', 'desc', 'complete'
 ]
 
 // 查询字段配置
 export const SEARCH_CONFIG = () => {
   const { formatMessage } = useIntl();
   return {
+    'client_code': {
+      hideInSearch: false,
+      order: 100
+    },
     'client.name': {
       hideInSearch: false
     },
     'client.phone': {
-      hideInSearch: false
-    },
-    'client.mark': {
       hideInSearch: false
     },
     'status': {
@@ -34,6 +35,9 @@ export const SEARCH_CONFIG = () => {
         },
         '2': {
           text: formatMessage({id: 'page.cargoManagement.options.status_3'}),
+        },
+        '3': {
+          text: formatMessage({id: 'page.cargoManagement.options.status_4'}),
         },
       },
     },
@@ -142,8 +146,8 @@ export const SEARCH_CONFIG = () => {
   }
 }
 
-export const requestAreaList = async () => {
-  const data = await getAreaList()
+export const requestAreaList = async (type) => {
+  const data = await getAreaList({type})
   return data.data.data.map(item => {
     return { label: item.area, value: item.area}
   })

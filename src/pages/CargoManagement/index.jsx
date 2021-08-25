@@ -1,5 +1,5 @@
 import { Button, message, Modal, Tree, Form, Checkbox } from 'antd';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { connect, useIntl, Dispatch } from "umi";
 import ProTable from '@ant-design/pro-table';
 import ProForm, {
@@ -12,7 +12,7 @@ import ProForm, {
 } from '@ant-design/pro-form';
 import AuthTree from '@/components/AuthTree'
 import { dateFormat } from '@/utils/utils'
-import { fetchCargoList, addData, editData, deleteData, exportData } from './service';
+import { fetchCargoList, addData, editData, deleteData, exportData, saveState } from './service';
 import { COLUMNS_KEYS, SEARCH_KEYS, SEARCH_CONFIG, requestAreaList } from './config';
 import AddTable from './components/AddTable'
 import CargoForm from './components/CargoForm'
@@ -24,12 +24,26 @@ const TableList = (props) => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [currentRow, setCurrentRow] = useState();
   const [showExportModal, setShowExportModal] = useState(false);
-  const [checkedList, setCheckedList] = useState(false);
+  const [checkedList, setCheckedList] = useState([]);
   const [tableParams, setTableParams] = useState({});
+  const [selectedRowKeys, setSelectedRowKeys] = useState([])
   const actionRef = useRef();
   const formRef = useRef();
   const addTableRef = useRef();
 
+  useEffect(() => {
+    if (!showExportModal) {
+      return
+    }
+    const lastCheckedListStr = localStorage.getItem('cargo-management-export-checked')
+    let lastCheckedList = []
+    try {
+      lastCheckedList = JSON.parse(lastCheckedListStr)
+    } catch(e){
+      lastCheckedList = []
+    }
+    setCheckedList(lastCheckedList)
+  }, [showExportModal])
   // 操作配置
   const OPERATE_CONFIG = {
     'page.cargoManagement.operate.add': { // 新增
@@ -40,12 +54,17 @@ const TableList = (props) => {
     },
     'page.cargoManagement.operate.exWarehouse': { // 确认出库
       func: () => {
-        setExWarehouse()
+        setOrderStatus(1)
       }
     },
     'page.cargoManagement.operate.receiving': { // 确认收货
       func: () => {
-        setReceiving()
+        setOrderStatus(2)
+      }
+    },
+    'page.cargoManagement.operate.settlement': { // 已结算
+      func: () => {
+        setOrderStatus(3)
       }
     },
     'page.common.column.operate.export': { // 导出
@@ -63,6 +82,22 @@ const TableList = (props) => {
     //     setSupplementSellingPrice()
     //   }
     // }
+  }
+  const setOrderStatus = (status) => {
+    if (!selectedRowKeys.length) {
+      message.warning(formatMessage({id: 'page.cargoManagement.tips.select'}))
+      return
+    }
+    Modal.confirm({
+      title: formatMessage({id: 'page.cargoManagement.tips.confirmBatch'}),
+      onOk: async () => {
+        const ids = selectedRowKeys
+        await saveState({ids, status})
+        message.success(formatMessage({id: 'page.cargoManagement.tips.batchSuccess'}))
+        setSelectedRowKeys([])
+        actionRef.current?.reload();
+      }
+    })
   }
   const setExWarehouse = () => {}
   const setReceiving = () => {}
@@ -112,10 +147,15 @@ const TableList = (props) => {
       obj[key] = formatMessage({id: `page.cargoManagement.column.${key}`})
       return obj
     }, {})
-    let res = await exportData({...tableParams, fields: fields})
+    localStorage.setItem('cargo-management-export-checked', JSON.stringify(checkedList))
+    let res = await exportData({...tableParams, fields: fields, ids: selectedRowKeys})
     if (res?.data?.link) {
       window.open(res.data.link)
     }
+  }
+
+  const handleSelectChange = (selectedRowKeys) => {
+    setSelectedRowKeys(selectedRowKeys)
   }
   const columns = [
     {
@@ -191,7 +231,11 @@ const TableList = (props) => {
         search={{
           labelWidth: 100,
         }}
-        scroll={{ x: 2300 }}
+        bordered
+        size="middle"
+        scroll={{ x: 2300, y: 400 }}
+        rowSelection={{selectedRowKeys: selectedRowKeys, onChange: handleSelectChange}}
+        rowKey="id"
         toolBarRender={() => {
           return Object.keys(OPERATE_CONFIG).map(key => {
             return <Button type="primary" key="primary" onClick={() => OPERATE_CONFIG[key].func()}>
@@ -274,7 +318,9 @@ const TableList = (props) => {
               }
             })}
             value={checkedList}
-            onChange={list => setCheckedList(list)} />
+            onChange={list => {
+              setCheckedList(list)
+            }} />
         </Modal>
       }
     </div>

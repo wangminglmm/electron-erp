@@ -182,7 +182,7 @@ const TableList = () => {
             },
           ]}
               name="password"
-              label={formatMessage({id: 'page.backstageAdministrator.field.setPassword'})}
+              label={formatMessage({id: 'page.backstageAdministrator.field.password'})}
             />
           }
 
