@@ -15,6 +15,7 @@ import { dateFormat } from '@/utils/utils'
 import { fetchCargoList, addData, editData, deleteData, exportData } from './service';
 import { COLUMNS_KEYS, SEARCH_KEYS, SEARCH_CONFIG, requestAreaList } from './config';
 import AddTable from './components/AddTable'
+import CargoForm from './components/CargoForm'
 
 
 const TableList = (props) => {
@@ -210,513 +211,55 @@ const TableList = (props) => {
       />
       {
         showEditModal &&
-        <ModalForm
-          title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.cargoManagement.operate.add'})}
-          width={currentRow ? '800px' : "1200px"}
-          layout="horizontal"
-          visible={showEditModal}
-          formRef={formRef}
-          modalProps= {{
-            onCancel:() => {
-              Modal.confirm({
-                title: formatMessage({ id: 'page.cargoManagement.confirm.cancel' }),
-                onOk: async () => {
-                  setShowEditModal(false)
-                },
-              })
-            }
-          }}
-          onFinish={async value => {
-            if (currentRow){
-              const success = await handleEdit(value, currentRow);
-              if (success) {
-                setShowEditModal(false);
-                actionRef.current?.reload()
-                formRef.current?.resetFields();
+        (
+          currentRow ? <CargoForm
+            currentRow={currentRow}
+            showEditModal={showEditModal}
+            setShowEditModal={() => setShowEditModal(false)}
+            editTableList={(val) => handleEdit(val, currentRow)}
+            reload={() => actionRef.current?.reload()}/> :
+          <ModalForm
+            title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.cargoManagement.operate.add'})}
+            width={currentRow ? '800px' : "1200px"}
+            layout="horizontal"
+            visible={showEditModal}
+            formRef={formRef}
+            modalProps= {{
+              onCancel:() => {
+                Modal.confirm({
+                  title: formatMessage({ id: 'page.cargoManagement.confirm.cancel' }),
+                  onOk: async () => {
+                    setShowEditModal(false)
+                  },
+                })
               }
-            } else {
-              const success = await handleAdd(addTableRef.current);
-              if (success) {
-                setShowEditModal(false);
-                actionRef.current?.reload()
+            }}
+            onFinish={async value => {
+              if (currentRow){
+                const success = await handleEdit(value, currentRow);
+                if (success) {
+                  setShowEditModal(false);
+                  actionRef.current?.reload()
+                  formRef.current?.resetFields();
+                }
+              } else {
+                const success = await handleAdd(addTableRef.current);
+                if (success) {
+                  setShowEditModal(false);
+                  actionRef.current?.reload()
+                }
               }
-            }
-          }}
-          initialValues={{
-            ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).reduce((obj, key) => {
-              obj[key] = currentRow?.[key]
-              return obj
-            }, {})
-          }}
-        >
-          { currentRow ?
-            <div>
-              <ProForm.Group>
-                <ProFormDatePicker
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="date"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.date',
-                  })}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="client_code"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.client_code',
-                  })}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormSelect
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="transport"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.transport',
-                  })}
-                  params={{}}
-                  valueType="select"
-                  options={[
-                    {
-                      value: '1',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.transport_1',
-                      }),
-                    },
-                    {
-                      value: '2',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.transport_2',
-                      }),
-                    },
-                    {
-                      value: '3',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.transport_3',
-                      }),
-                    },
-                    {
-                      value: '4',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.transport_4',
-                      }),
-                    },
-                    {
-                      value: '5',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.transport_5',
-                      }),
-                    },
-                    {
-                      value: '6',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.transport_6',
-                      }),
-                    },
-                  ]}
-                />
-                <ProFormSelect
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="departure"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.departure',
-                  })}
-                  params={{}}
-                  valueType="select"
-                  request={requestAreaList}
-                />
-                <ProFormSelect
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="destination"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.destination',
-                  })}
-                  params={{}}
-                  valueType="select"
-                  request={requestAreaList}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormSelect
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="delivery_method"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.delivery_method',
-                  })}
-                  params={{}}
-                  valueType="select"
-                  options={[
-                    {
-                      value: '1',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.delivery_method_1',
-                      }),
-                    },
-                    {
-                      value: '2',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.delivery_method_2',
-                      }),
-                    },
-                  ]}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="forward_company"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.forward_company',
-                  })}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormTextArea
-                  fieldProps={{
-                    autoSize: {
-                      minRows: 1,
-                    },
-                  }}
-                  width="550px"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.recipient_info',
-                  })}
-                  name="recipient_info"
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="product_name"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.product_name',
-                  })}
-                />
-                <ProFormSelect
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="category_id"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.category_id',
-                  })}
-                  params={{}}
-                  valueType="select"
-                  options={[
-                    {
-                      value: '1',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.category_1',
-                      }),
-                    },
-                    {
-                      value: '2',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.category_2',
-                      }),
-                    },
-                    {
-                      value: '3',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.category_3',
-                      }),
-                    },
-                    {
-                      value: '4',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.category_4',
-                      }),
-                    },
-                    {
-                      value: '5',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.category_5',
-                      }),
-                    },
-                  ]}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="weight"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.weight',
-                  })}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="volume"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.volume',
-                  })}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="density"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.density',
-                  })}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="item_count"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.item_count',
-                  })}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="package_count"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.package_count',
-                  })}
-                />
-            </ProForm.Group>
-              <ProForm.Group>
-                <ProFormRadio.Group
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  name="charge_method"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.charge_method',
-                  })}
-                  options={[
-                    {
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.charge_method_1',
-                      }),
-                      value: '1',
-                    },
-                    {
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.charge_method_2',
-                      }),
-                      value: '2',
-                    }
-                  ]}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="product_value"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.product_value',
-                  })}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="insurance_fee"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.insurance_fee',
-                  })}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="check_fee"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.check_fee',
-                  })}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="pack_method"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.pack_method',
-                  })}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="pack_fee"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.pack_fee',
-                  })}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="advance_fee"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.advance_fee',
-                  })}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="amount"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.amount',
-                  })}
-                />
-                <ProFormSelect
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="payment_method"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.payment_method',
-                  })}
-                  params={{}}
-                  valueType="select"
-                  options={[
-                    {
-                      value: '1',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.payment_method_1',
-                      }),
-                    },
-                    {
-                      value: '2',
-                      label: formatMessage({
-                        id: 'page.cargoManagement.options.payment_method_2',
-                      }),
-                    },
-                  ]}
-                />
-                <ProFormText
-                  rules={[
-                    {
-                      required: true,
-                    },
-                  ]}
-                  width="150px"
-                  name="total_payment"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.total_payment',
-                  })}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormText
-                  width="150px"
-                  name="unit_price"
-                  label={formatMessage({
-                    id: 'page.cargoManagement.column.unit_price',
-                  })}
-                />
-              </ProForm.Group>
-              <ProForm.Group>
-                <ProFormTextArea
-                  width="550px"
-                  label={formatMessage({ id: 'page.cargoManagement.column.desc' })}
-                  name="desc"
-                />
-              </ProForm.Group>
-            </div>
-            : <AddTable ref={addTableRef}></AddTable>}
-        </ModalForm>
+            }}
+            initialValues={{
+              ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).reduce((obj, key) => {
+                obj[key] = currentRow?.[key]
+                return obj
+              }, {})
+            }}
+          >
+            <AddTable ref={addTableRef}></AddTable>
+          </ModalForm>
+        )
       }
       {
         showExportModal &&
