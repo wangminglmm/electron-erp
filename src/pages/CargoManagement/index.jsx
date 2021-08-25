@@ -233,7 +233,7 @@ const TableList = (props) => {
         }}
         bordered
         size="middle"
-        scroll={{ x: 2300, y: 400 }}
+        scroll={{ x: 2300, y: `calc(100vh - 400px)` }}
         rowSelection={{selectedRowKeys: selectedRowKeys, onChange: handleSelectChange}}
         rowKey="id"
         toolBarRender={() => {
