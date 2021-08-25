@@ -52,43 +52,61 @@ const CargoForm = forwardRef((props, ref) => {
       pack_fee, // 打包费
       product_value,
     } = values;
-    console.log(values);
-    if (type == 'amount') {
-      // 总费用
-      let amount = 0;
-      if (charge_method == '2') {
-        // 体积
-        amount = unit_price * volume;
-      } else {
-        amount = unit_price * weight;
-      }
-      formRef.current.setFieldsValue({ amount: amount || 0 });
-    } else if (type == 'total_payment') {
-      // 总应付款
-      let total_payment =
+    const calc_config = {
+      'density': () => {
+        // 密度
+        let density = '0'
+        if(weight && volume) {
+          density = (Number(weight) / Number(volume)).toFixed(2)
+        }
+        formRef.current.setFieldsValue({ density: density});
+      },
+      'amount': () => {
+        // 总费用
+        let amount = 0;
+        if (charge_method == '2') {
+          // 体积
+          amount = unit_price * volume;
+        } else {
+          amount = unit_price * weight;
+        }
+        formRef.current.setFieldsValue({ amount: amount + '' || '0' });
+      },
+      'total_payment': () => {
+        // 总应付款
+        let total_payment =
         Number(amount) +
         Number(check_fee) +
         Number(insurance_fee) +
         Number(advance_fee) +
         Number(pack_fee);
-
-      formRef.current.setFieldsValue({ total_payment: total_payment || 0 });
-    } else if (type == 'insurance_fee') {
-      // 保险费
-      let kg_val = product_value / weight;
-      let percent = 0.01;
-      if (kg_val < 20) {
-        percent = 0.01;
-      } else if (kg_val <= 30) {
-        percent = 0.02;
-      } else {
-        percent = 0.03;
-      }
-      let insurance_fee = percent * product_value;
-      formRef.current.setFieldsValue({ insurance_fee: insurance_fee || 0 });
+        formRef.current.setFieldsValue({ total_payment: total_payment + '' || '0' });
+      },
+      'insurance_fee': () => {
+        // 保险费
+        let kg_val = product_value / weight;
+        let percent = 0.01;
+        if (kg_val < 20) {
+          percent = 0.01;
+        } else if (kg_val <= 30) {
+          percent = 0.02;
+        } else {
+          percent = 0.03;
+        }
+        let insurance_fee = percent * product_value;
+        formRef.current.setFieldsValue({ insurance_fee: insurance_fee + '' || '0' });
+        }
     }
+    calc_config[type]()
   };
-
+  // 数据类型转换
+  const conversionType = () => {
+    const keys = ['transport', 'category_id', 'charge_method', 'payment_method']
+    return keys.reduce((obj, key) => {
+      obj[key] = props.currentRow[key] + ''
+      return obj
+    }, {})
+  }
   return (
     <div>
       <ModalForm
@@ -120,6 +138,7 @@ const CargoForm = forwardRef((props, ref) => {
         }}
         initialValues={{
           ...props.currentRow,
+          ...conversionType()
         }}
       >
         <ProForm.Group>
@@ -361,7 +380,7 @@ const CargoForm = forwardRef((props, ref) => {
                 required: true,
               },
             ]}
-            width="150px"
+            width="140px"
             name="weight"
             label={formatMessage({
               id: 'page.cargoManagement.column.weight',
@@ -373,7 +392,7 @@ const CargoForm = forwardRef((props, ref) => {
                 required: true,
               },
             ]}
-            width="150px"
+            width="140px"
             name="volume"
             label={formatMessage({
               id: 'page.cargoManagement.column.volume',
@@ -385,11 +404,20 @@ const CargoForm = forwardRef((props, ref) => {
                 required: true,
               },
             ]}
-            width="150px"
+            width="170px"
             name="density"
             label={formatMessage({
               id: 'page.cargoManagement.column.density',
             })}
+            fieldProps={{
+              addonAfter: (
+                <Button type="link" onClick={() => handleCalc('density')}>
+                  {formatMessage({
+                    id: 'page.cargoManagement.button.calc',
+                  })}
+                </Button>
+              ),
+            }}
           />
         </ProForm.Group>
         <ProForm.Group>
@@ -473,7 +501,7 @@ const CargoForm = forwardRef((props, ref) => {
                 //required: true,
               },
             ]}
-            width="150px"
+            width="170px"
             name="insurance_fee"
             label={formatMessage({
               id: 'page.cargoManagement.column.insurance_fee',
