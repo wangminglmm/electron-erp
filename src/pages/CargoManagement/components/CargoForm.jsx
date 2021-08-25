@@ -116,7 +116,6 @@ const CargoForm = forwardRef((props, ref) => {
         onFinish={async value => {
           props.editTableList(value);
           props.setShowEditModal(false);
-          props.reload()
           formRef.current?.resetFields();
         }}
         initialValues={{

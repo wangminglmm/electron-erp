@@ -105,6 +105,7 @@ const AddTable = forwardRef((props, ref) => {
       ]);
       message.success(formatMessage({ id: 'page.common.operate.addSuccess' }));
     }
+    actionRef.current?.reload();
   };
   // 删除
   const deleteTableList = value => {
@@ -217,6 +218,7 @@ const AddTable = forwardRef((props, ref) => {
             {formatMessage({ id: 'page.cargoManagement.column.client.mark' })}:
             {selectCustomer?.mark}
           </span>
+
           <span>
             {formatMessage({ id: 'page.cargoManagement.column.client.phone' })}:
             {selectCustomer?.phone}
@@ -264,8 +266,7 @@ const AddTable = forwardRef((props, ref) => {
           currentRow={currentRow}
           showEditModal={showEditModal}
           setShowEditModal={() => setShowEditModal(false)}
-          editTableList={(val) => editTableList(val, currentRow)}
-          reload={() => actionRef.current?.reload()}/>
+          editTableList={(val) => editTableList(val, currentRow)}/>
       )}
     </div>
   );

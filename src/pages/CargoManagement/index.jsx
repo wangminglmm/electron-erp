@@ -211,55 +211,43 @@ const TableList = (props) => {
       />
       {
         showEditModal &&
-        (
-          currentRow ? <CargoForm
-            currentRow={currentRow}
-            showEditModal={showEditModal}
-            setShowEditModal={() => setShowEditModal(false)}
-            editTableList={(val) => handleEdit(val, currentRow)}
-            reload={() => actionRef.current?.reload()}/> :
-          <ModalForm
-            title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.cargoManagement.operate.add'})}
-            width={currentRow ? '800px' : "1200px"}
-            layout="horizontal"
-            visible={showEditModal}
-            formRef={formRef}
-            modalProps= {{
-              onCancel:() => {
-                Modal.confirm({
-                  title: formatMessage({ id: 'page.cargoManagement.confirm.cancel' }),
-                  onOk: async () => {
-                    setShowEditModal(false)
-                  },
-                })
-              }
-            }}
-            onFinish={async value => {
-              if (currentRow){
-                const success = await handleEdit(value, currentRow);
-                if (success) {
-                  setShowEditModal(false);
-                  actionRef.current?.reload()
-                  formRef.current?.resetFields();
-                }
-              } else {
-                const success = await handleAdd(addTableRef.current);
-                if (success) {
-                  setShowEditModal(false);
-                  actionRef.current?.reload()
-                }
-              }
-            }}
-            initialValues={{
-              ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).reduce((obj, key) => {
-                obj[key] = currentRow?.[key]
-                return obj
-              }, {})
-            }}
-          >
-            <AddTable ref={addTableRef}></AddTable>
-          </ModalForm>
-        )
+        (currentRow ? <CargoForm
+          currentRow={currentRow}
+          showEditModal={showEditModal}
+          setShowEditModal={() => setShowEditModal(false)}
+          editTableList={async (val) => {
+            const success = await handleEdit(val, currentRow);
+            if (success) {
+              setShowEditModal(false);
+              actionRef.current?.reload()
+            }
+          }}/> :
+        <ModalForm
+          title={currentRow ? formatMessage({id: 'page.common.column.operate.edit'}) : formatMessage({id: 'page.cargoManagement.operate.add'})}
+          width={currentRow ? '800px' : "1200px"}
+          layout="horizontal"
+          visible={showEditModal}
+          formRef={formRef}
+          modalProps= {{
+            onCancel:() => {
+              Modal.confirm({
+                title: formatMessage({ id: 'page.cargoManagement.confirm.cancel' }),
+                onOk: async () => {
+                  setShowEditModal(false)
+                },
+              })
+            }
+          }}
+          onFinish={async value => {
+            const success = await handleAdd(addTableRef.current);
+            if (success) {
+              setShowEditModal(false);
+              actionRef.current?.reload()
+            }
+          }}
+        >
+          <AddTable ref={addTableRef}></AddTable>
+        </ModalForm>)
       }
       {
         showExportModal &&
