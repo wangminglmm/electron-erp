@@ -70,7 +70,8 @@ export default {
   'page.cargoManagement.options.transport_3': 'Медленная дорога',
   'page.cargoManagement.options.transport_4': 'Железная дорога',
   'page.cargoManagement.options.transport_5': 'Доставка',
-  'page.cargoManagement.options.transport_6': '车 运',
+  'page.cargoManagement.options.transport_6': 'паровой транспорт',
+  'page.cargoManagement.options.transport_7': 'воздушный транспорт',
   'page.cargoManagement.options.delivery_method_1':
     'Самостоятельное упоминание',
   'page.cargoManagement.options.delivery_method_2': 'Передача',

@@ -199,6 +199,12 @@ const CargoForm = forwardRef((props, ref) => {
                   id: 'page.cargoManagement.options.transport_6',
                 }),
               },
+              {
+                value: '7',
+                label: formatMessage({
+                  id: 'page.cargoManagement.options.transport_7',
+                }),
+              },
             ]}
           />
           <ProFormSelect

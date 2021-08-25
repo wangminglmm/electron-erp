@@ -75,8 +75,11 @@ export const SEARCH_CONFIG = () => {
         '5': {
           text: formatMessage({id: 'page.cargoManagement.options.transport_5'}),
         },
-        '5': {
+        '6': {
           text: formatMessage({id: 'page.cargoManagement.options.transport_6'}),
+        },
+        '7': {
+          text: formatMessage({id: 'page.cargoManagement.options.transport_7'}),
         }
       },
     },

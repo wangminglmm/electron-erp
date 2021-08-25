@@ -67,6 +67,7 @@ export default {
   'page.cargoManagement.options.transport_4': '铁路',
   'page.cargoManagement.options.transport_5': '海运',
   'page.cargoManagement.options.transport_6': '汽运',
+  'page.cargoManagement.options.transport_7': '空运',
   'page.cargoManagement.options.delivery_method_1': '自提',
   'page.cargoManagement.options.delivery_method_2': '转运',
   'page.cargoManagement.options.payment_method_1': '国内付款',
