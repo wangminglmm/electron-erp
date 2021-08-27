@@ -15,7 +15,7 @@ export async function editCustomer(params) {
 
 // 删除
 export async function deleteCustomer(params) {
-  return request('/area/del', {
+  return request('/client/del', {
     method: 'POST',
     data: { ...params },
   });
