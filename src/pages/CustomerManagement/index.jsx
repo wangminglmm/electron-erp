@@ -1,7 +1,7 @@
 import { PlusOutlined } from "@ant-design/icons";
 import { Button, message, Modal } from "antd";
 import React, { useState, useRef } from "react";
-import { connect, useIntl, Dispatch } from "umi";
+import { connect, useIntl, Dispatch, useHistory } from "umi";
 import ProTable from "@ant-design/pro-table";
 import { ModalForm, ProFormText, ProFormSelect, ProFormTextArea, ProFormRadio } from "@ant-design/pro-form";
 import { dateFormat } from "@/utils/utils";
@@ -13,6 +13,7 @@ const TableList = () => {
   const actionRef = useRef();
   const [currentRow, setCurrentRow] = useState();
   const formRef = useRef();
+  const history = useHistory();
   const handleAdd = async (fields, record) => {
     try {
       await editCustomer({ ...fields, id: record?.id });
@@ -63,6 +64,12 @@ const TableList = () => {
     {
       title: formatMessage({ id: "page.customerManagement.column.userName" }),
       dataIndex: "name",
+      render: (text, record) => <a onClick={() => {
+        history.push({
+          pathname: '/cargo-management/list',
+          query: record
+        });
+      }}>{text}</a>,
     },
     {
       title: formatMessage({ id: "page.customerManagement.column.userSex" }),

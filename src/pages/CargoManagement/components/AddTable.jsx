@@ -52,6 +52,9 @@ const AddTable = forwardRef((props, ref) => {
     client_id: selectCustomer?.id,
     list: tableData,
   }));
+  useEffect(() => {
+    setSelectCustomer(props?.customerData)
+  }, [])
   const OPERATE_CONFIG = {
     'page.cargoManagement.operate.addGoods': {
       func: () => {
@@ -173,7 +176,12 @@ const AddTable = forwardRef((props, ref) => {
         <span style={{ color: 'red' }}>*</span>
         {formatMessage({ id: 'page.cargoManagement.form.required' })}
       </div>
-      <Form form={form} layout="inline" name="dynamic_rule">
+      <Form formRef={formRef} layout="inline" name="dynamic_rule"
+        initialValues={
+          {
+            name: props?.customerData?.name
+          }
+        }>
         <Form.Item
           name="username"
           label={formatMessage({
