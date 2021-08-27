@@ -27,11 +27,17 @@ const TableList = (props) => {
   const [checkedList, setCheckedList] = useState([]);
   const [tableParams, setTableParams] = useState({});
   const [selectedRowKeys, setSelectedRowKeys] = useState([])
+  const [customerData, setCustomerData] = useState()
   const actionRef = useRef();
   const formRef = useRef();
   const addTableRef = useRef();
 
   useEffect(() => {
+    if (props?.location?.query?.id) {
+      setCurrentRow(false)
+      setShowEditModal(true)
+      setCustomerData(props?.location?.query)
+    }
     if (!showExportModal) {
       return
     }
@@ -290,7 +296,7 @@ const TableList = (props) => {
             }
           }}
         >
-          <AddTable ref={addTableRef}></AddTable>
+          <AddTable ref={addTableRef} customerData={customerData}></AddTable>
         </ModalForm>)
       }
       {
