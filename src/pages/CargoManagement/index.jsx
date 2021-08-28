@@ -31,7 +31,8 @@ const TableList = (props) => {
   const actionRef = useRef();
   const formRef = useRef();
   const addTableRef = useRef();
-
+  const query = props?.location?.query
+  console.log(query)
   useEffect(() => {
     if (props?.location?.query?.id) {
       setCurrentRow(false)
@@ -184,6 +185,10 @@ const TableList = (props) => {
     },
     ...COLUMNS_KEYS.map(key => {
       const ohter = SEARCH_CONFIG()[key] || {}
+      // 查询默认值
+      if (key === 'client.name') {
+        ohter.initialValue = query.name || ''
+      }
       return {
         title: formatMessage({id: `page.cargoManagement.column.${key}`}),
         dataIndex: key.split('.'),

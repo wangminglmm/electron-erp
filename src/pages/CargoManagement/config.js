@@ -19,7 +19,7 @@ export const SEARCH_CONFIG = () => {
       order: 100
     },
     'client.name': {
-      hideInSearch: false
+      hideInSearch: false,
     },
     'client.phone': {
       hideInSearch: false
