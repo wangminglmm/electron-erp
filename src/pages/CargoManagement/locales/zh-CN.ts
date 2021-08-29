@@ -85,4 +85,10 @@ export default {
   'page.cargoManagement.options.agent_1': '代理',
   'page.cargoManagement.options.charge_method_1': '重量',
   'page.cargoManagement.options.charge_method_2': '体积',
+
+  // 统计
+  'page.cargoManagement.statistic.volume': '总体积',
+  'page.cargoManagement.statistic.avg_density': '总avg_density',
+  'page.cargoManagement.statistic.package_count': '总package_count',
+  'page.cargoManagement.statistic.weight': '总重量',
 };

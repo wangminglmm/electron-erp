@@ -69,6 +69,7 @@ export const SEARCH_CONFIG = () => {
           color: 'green',
         },
       },
+
     },
     category_id: {
       hideInSearch: false,

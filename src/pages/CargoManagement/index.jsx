@@ -16,7 +16,7 @@ import { fetchCargoList, addData, editData, deleteData, exportData, saveState } 
 import { COLUMNS_KEYS, SEARCH_KEYS, SEARCH_CONFIG, requestAreaList } from './config';
 import AddTable from './components/AddTable'
 import CargoForm from './components/CargoForm'
-
+import Statistic from './components/Statistic'
 
 const TableList = (props) => {
   const CheckboxGroup = Checkbox.Group;
@@ -28,6 +28,7 @@ const TableList = (props) => {
   const [tableParams, setTableParams] = useState({});
   const [selectedRowKeys, setSelectedRowKeys] = useState([])
   const [customerData, setCustomerData] = useState()
+  const [statistic, setStatistic] = useState()
   const actionRef = useRef();
   const formRef = useRef();
   const addTableRef = useRef();
@@ -254,9 +255,11 @@ const TableList = (props) => {
             </Button>
           })
         }}
+        tableExtraRender={() => <Statistic statistic={statistic}></Statistic>}
         request={(params, sorter, filter) =>
           fetchCargoList({ ...params, sorter, filter }).then(({ data }) => {
             setTableParams(params)
+            setStatistic(data.statics)
             return {
               total: data.total,
               data: data.data
