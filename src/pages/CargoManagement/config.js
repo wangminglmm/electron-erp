@@ -41,10 +41,12 @@ export const SEARCH_CONFIG = () => {
   return {
     client_code: {
       hideInSearch: false,
+      width: 150,
       order: 100,
     },
     'client.name': {
       hideInSearch: false,
+      width: 150,
     },
     'client.phone': {
       hideInSearch: false,
@@ -69,7 +71,6 @@ export const SEARCH_CONFIG = () => {
           color: 'green',
         },
       },
-
     },
     category_id: {
       hideInSearch: false,
@@ -212,6 +213,12 @@ export const SEARCH_CONFIG = () => {
           }),
         },
       },
+    },
+    product_name: {
+      width: 150,
+    },
+    recipient_info: {
+      width: 280,
     },
   };
 };
