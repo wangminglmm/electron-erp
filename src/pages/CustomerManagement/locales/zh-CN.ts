@@ -1,7 +1,7 @@
 export default {
   // 列表
   'page.customerManagement.column.userType': '用户类型',
-  'page.customerManagement.column.userName': '用户名',
+  'page.customerManagement.column.userName': '代理名',
   'page.customerManagement.column.userSex': '用户性别',
   'page.customerManagement.column.shippingMark': '唛头',
   'page.customerManagement.column.phone': '联系电话',
@@ -17,6 +17,4 @@ export default {
   'page.customerManagement.enum.userSex.nv': '女',
   // 'page.customerManagement.enum.status.open': '启用',
   // 'page.customerManagement.enum.status.close': '禁用',
-
-
 };

@@ -85,4 +85,18 @@ export default {
   'page.cargoManagement.options.agent_1': '代理',
   'page.cargoManagement.options.charge_method_1': '重量',
   'page.cargoManagement.options.charge_method_2': '体积',
+
+  // 统计
+  'page.cargoManagement.statistic.volume': '总体积',
+  'page.cargoManagement.statistic.max_volume': '最大体积',
+  'page.cargoManagement.statistic.weight': '总重量',
+  'page.cargoManagement.statistic.max_weight': '最大重量',
+  'page.cargoManagement.statistic.density': '总密度',
+  'page.cargoManagement.statistic.avg_density': '平均密度',
+  'page.cargoManagement.statistic.package_count': '总包数',
+  'page.cargoManagement.statistic.amount': '总运费',
+  'page.cargoManagement.statistic.pack': '总打包费',
+  'page.cargoManagement.statistic.finish_pay': '已结算费用',
+  'page.cargoManagement.statistic.unfinish_pay': '未结算费用',
+  'page.cargoManagement.statistic.count': '总票数',
 };
