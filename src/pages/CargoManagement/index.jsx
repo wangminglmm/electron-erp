@@ -29,6 +29,7 @@ import {
 import AddTable from './components/AddTable';
 import CargoForm from './components/CargoForm';
 import Statistic from './components/Statistic';
+import styles from './style.less';
 
 const TableList = props => {
   const CheckboxGroup = Checkbox.Group;
@@ -226,7 +227,7 @@ const TableList = props => {
         title: formatMessage({ id: `page.cargoManagement.column.${key}` }),
         dataIndex: key.split('.'),
         hideInSearch: true,
-        width: 100,
+        width: 80,
         ellipsis: true,
         ...ohter,
       };
@@ -280,8 +281,9 @@ const TableList = props => {
           labelWidth: 100,
         }}
         bordered
+        className={styles.order_tab}
         size="middle"
-        scroll={{ x: 2300, y: `calc(100vh - 400px)` }}
+        scroll={{ x: 'max-content', y: `calc(100vh - 400px)` }}
         rowSelection={{
           selectedRowKeys: selectedRowKeys,
           onChange: handleSelectChange,
