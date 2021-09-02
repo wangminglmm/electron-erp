@@ -133,6 +133,11 @@ const AddTable = forwardRef((props, ref) => {
       width: 48,
       fixed: 'left',
     },
+    {
+      title: formatMessage({ id: "page.cargoManagement.column.client.name" }),
+      dataIndex: "client_name",
+      hideInSearch: true,
+    },
     ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).map(key => {
       const ohter = SEARCH_CONFIG()[key] || {};
       return {
