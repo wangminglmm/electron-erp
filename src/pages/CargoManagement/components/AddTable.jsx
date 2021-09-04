@@ -208,7 +208,7 @@ const AddTable = forwardRef((props, ref) => {
           label={formatMessage({
             id: 'page.cargoManagement.column.client.name',
           })}
-          rules={[{ required: true }]}
+          // rules={[{ required: true }]}
         >
           <ProFormSelect
             name="name"
