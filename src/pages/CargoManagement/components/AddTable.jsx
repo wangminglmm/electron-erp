@@ -49,6 +49,7 @@ const AddTable = forwardRef((props, ref) => {
   const actionRef = useRef();
   const formRef = useRef();
   const history = useHistory();
+  const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   useImperativeHandle(ref, () => ({
     client_id: selectCustomer?.id,
     list: tableData,
@@ -128,6 +129,9 @@ const AddTable = forwardRef((props, ref) => {
       },
     });
   };
+  const handleSelectChange = selectedRowKeys => {
+    setSelectedRowKeys(selectedRowKeys);
+  };
   const columns = [
     {
       dataIndex: 'index',
@@ -151,8 +155,7 @@ const AddTable = forwardRef((props, ref) => {
       return {
         title: formatMessage({ id: `page.cargoManagement.column.${key}` }),
         dataIndex: key,
-
-        with: 80,
+        width: 80,
         ellipsis: true,
         ...ohter,
         hideInSearch: true,
@@ -258,7 +261,12 @@ const AddTable = forwardRef((props, ref) => {
         rowKey="key"
         search={false}
         className="order_tab"
+        bordered
         scroll={{ x: 'max-content' }}
+        rowSelection={{
+          selectedRowKeys: selectedRowKeys,
+          onChange: handleSelectChange,
+        }}
         toolBarRender={() => {
           return Object.keys(OPERATE_CONFIG).map(key => {
             return key.includes('import') ? (
