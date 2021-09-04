@@ -276,7 +276,7 @@ const TableList = props => {
     <div>
       <ProTable
         actionRef={actionRef}
-        rowKey="key"
+        rowKey="id"
         search={{
           labelWidth: 100,
         }}
