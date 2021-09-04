@@ -37,6 +37,7 @@ import settings from '@/config/settings';
 import { useHistory } from 'umi';
 import moment from 'moment';
 import CargoForm from './CargoForm'
+import styles from '../style.less';
 
 const AddTable = forwardRef((props, ref) => {
   const [form] = Form.useForm();
@@ -99,6 +100,7 @@ const AddTable = forwardRef((props, ref) => {
       setTableData(newTableData);
       message.success(formatMessage({ id: 'page.common.operate.editSuccess' }));
     } else {
+      console.log(value)
       setTableData([
         ...tableData,
         {
@@ -132,6 +134,12 @@ const AddTable = forwardRef((props, ref) => {
       valueType: 'indexBorder',
       width: 48,
       fixed: 'left',
+    },
+    {
+      title: formatMessage({ id: "page.cargoManagement.column.client.name" }),
+      dataIndex: "client_id",
+      hideInSearch: true,
+      hideInTable: true
     },
     {
       title: formatMessage({ id: "page.cargoManagement.column.client.name" }),
@@ -244,6 +252,7 @@ const AddTable = forwardRef((props, ref) => {
         actionRef={actionRef}
         rowKey="key"
         search={false}
+        className={styles.order_tab}
         scroll={{ x: 2300 }}
         toolBarRender={() => {
           return Object.keys(OPERATE_CONFIG).map(key => {
@@ -276,7 +285,7 @@ const AddTable = forwardRef((props, ref) => {
       />
       {showEditModal && (
         <CargoForm
-          currentRow={currentRow}
+          currentRow={{...currentRow, client_id: selectCustomer?.id}}
           showEditModal={showEditModal}
           setShowEditModal={() => setShowEditModal(false)}
           editTableList={(val) => editTableList(val, currentRow)}/>

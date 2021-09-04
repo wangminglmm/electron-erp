@@ -46,7 +46,6 @@ const TableList = props => {
   const formRef = useRef();
   const addTableRef = useRef();
   const query = props?.location?.query;
-  console.log(query);
   useEffect(() => {
     if (props?.location?.query?.id) {
       setCurrentRow(false);

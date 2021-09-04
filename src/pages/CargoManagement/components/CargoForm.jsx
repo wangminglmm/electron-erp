@@ -32,11 +32,12 @@ import {
   requestAreaList,
 } from '../config';
 import moment from 'moment';
+import { getCustomerList } from '../service';
 
 const CargoForm = forwardRef((props, ref) => {
   const { formatMessage } = useIntl();
   const formRef = useRef();
-
+  const customerListRef = useRef()
   // 计算
   const handleCalc = type => {
     const values = formRef.current.getFieldsValue();
@@ -108,6 +109,16 @@ const CargoForm = forwardRef((props, ref) => {
       return obj
     }, {})
   }
+
+  // 获取客户列表
+  const requestCustomerList = async () => {
+    const data = await getCustomerList();
+    const res = data.data.data.map(item => {
+      return { ...item, label: item.name, value: item.id };
+    });
+    customerListRef.current = res
+    return res
+  };
   return (
     <div>
       <ModalForm
@@ -133,16 +144,28 @@ const CargoForm = forwardRef((props, ref) => {
           }
         }}
         onFinish={async value => {
-          props.editTableList(value);
+          const {client_id} = value
+          const client_name = customerListRef.current?.find((item => item.id === client_id))?.name
+          props.editTableList({...value, client_name});
           props.setShowEditModal(false);
           formRef.current?.resetFields();
         }}
         initialValues={{
           ...props.currentRow,
-          ...conversionType()
+          ...conversionType(),
+          charge_method: props.currentRow?.charge_method || '1',
         }}
       >
         <ProForm.Group>
+        <ProFormSelect
+            name="client_id"
+            label={formatMessage({
+              id: 'page.cargoManagement.column.client.name',
+            })}
+            params={{}}
+            valueType="select"
+            request={requestCustomerList}
+          />
           <ProFormDatePicker
             rules={[
               {
@@ -454,6 +477,7 @@ const CargoForm = forwardRef((props, ref) => {
                 required: true,
               },
             ]}
+            initialValue="1"
             name="charge_method"
             label={formatMessage({
               id: 'page.cargoManagement.column.charge_method',
