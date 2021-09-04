@@ -261,12 +261,13 @@ const AddTable = forwardRef((props, ref) => {
         rowKey="key"
         search={false}
         className="order_tab"
+        size="middle"
         bordered
         scroll={{ x: 'max-content' }}
-        rowSelection={{
-          selectedRowKeys: selectedRowKeys,
-          onChange: handleSelectChange,
-        }}
+        // rowSelection={{
+        //   selectedRowKeys: selectedRowKeys,
+        //   onChange: handleSelectChange,
+        // }}
         toolBarRender={() => {
           return Object.keys(OPERATE_CONFIG).map(key => {
             return key.includes('import') ? (
