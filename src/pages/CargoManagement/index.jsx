@@ -30,7 +30,12 @@ import AddTable from './components/AddTable';
 import CargoForm from './components/CargoForm';
 import Statistic from './components/Statistic';
 import styles from './style.less';
-
+import styled from 'styled-components'
+const Wrap = styled.div`
+  .ant-badge-status-text{
+    font-size: 12px;
+  }
+`
 const TableList = props => {
   const CheckboxGroup = Checkbox.Group;
   const { formatMessage } = useIntl();
@@ -272,7 +277,7 @@ const TableList = props => {
     },
   ];
   return (
-    <div>
+    <Wrap>
       <ProTable
         actionRef={actionRef}
         rowKey="id"
@@ -394,7 +399,7 @@ const TableList = props => {
           />
         </Modal>
       )}
-    </div>
+    </Wrap>
   );
 };
 

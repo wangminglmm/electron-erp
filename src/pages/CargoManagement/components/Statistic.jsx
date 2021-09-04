@@ -5,13 +5,12 @@ const Statistic = props => {
   const { formatMessage } = useIntl();
   const { statistic } = props;
   const arr = Object.keys(statistic);
-  console.log(arr);
   return (
     <div className={styles.box}>
       <div className={styles.wrap}>
         {arr.map(item => {
           return (
-            <div className={styles.item}>
+            <div className={styles.item} key={item}>
               <div>
                 {formatMessage({
                   id: `page.cargoManagement.statistic.${item}`,

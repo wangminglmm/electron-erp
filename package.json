@@ -49,10 +49,13 @@
     "localforage": "^1.9.0",
     "lodash.debounce": "^4.0.8",
     "prettier": "^1.19.1",
+    "rc-resize-observer": "^1.0.1",
     "react": "^16.14.0",
     "react-custom-scrollbars": "^4.2.1",
     "react-dom": "^16.14.0",
+    "react-window": "^1.8.6",
     "serialport": "^9.2.0",
+    "styled-components": "^5.3.1",
     "umi": "~3.3.11",
     "yorkie": "^2.0.0"
   },
