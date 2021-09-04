@@ -36,7 +36,7 @@ import { getCustomerList, getDownloadUrl, importExcel } from '../service';
 import settings from '@/config/settings';
 import { useHistory } from 'umi';
 import moment from 'moment';
-import CargoForm from './CargoForm'
+import CargoForm from './CargoForm';
 import styles from '../style.less';
 
 const AddTable = forwardRef((props, ref) => {
@@ -54,8 +54,8 @@ const AddTable = forwardRef((props, ref) => {
     list: tableData,
   }));
   useEffect(() => {
-    setSelectCustomer(props?.customerData)
-  }, [])
+    setSelectCustomer(props?.customerData);
+  }, []);
   const OPERATE_CONFIG = {
     'page.cargoManagement.operate.addGoods': {
       func: () => {
@@ -100,7 +100,7 @@ const AddTable = forwardRef((props, ref) => {
       setTableData(newTableData);
       message.success(formatMessage({ id: 'page.common.operate.editSuccess' }));
     } else {
-      console.log(value)
+      console.log(value);
       setTableData([
         ...tableData,
         {
@@ -113,11 +113,11 @@ const AddTable = forwardRef((props, ref) => {
     actionRef.current?.reload();
   };
   // 删除
-  const deleteTableList = value => {
+  const deleteTableList = index => {
     Modal.confirm({
       title: formatMessage({ id: 'page.common.confirm.delete' }),
       onOk: async () => {
-        const index = tableData.findIndex(v => v.id === value.id);
+        //const index = tableData.findIndex(v => v.id === value.id);
         let newTableData = JSON.parse(JSON.stringify(tableData));
         newTableData.splice(index, 1);
         setTableData(newTableData);
@@ -136,14 +136,14 @@ const AddTable = forwardRef((props, ref) => {
       fixed: 'left',
     },
     {
-      title: formatMessage({ id: "page.cargoManagement.column.client.name" }),
-      dataIndex: "client_id",
+      title: formatMessage({ id: 'page.cargoManagement.column.client.name' }),
+      dataIndex: 'client_id',
       hideInSearch: true,
-      hideInTable: true
+      hideInTable: true,
     },
     {
-      title: formatMessage({ id: "page.cargoManagement.column.client.name" }),
-      dataIndex: "client_name",
+      title: formatMessage({ id: 'page.cargoManagement.column.client.name' }),
+      dataIndex: 'client_name',
       hideInSearch: true,
     },
     ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).map(key => {
@@ -151,6 +151,9 @@ const AddTable = forwardRef((props, ref) => {
       return {
         title: formatMessage({ id: `page.cargoManagement.column.${key}` }),
         dataIndex: key,
+
+        with: 80,
+        ellipsis: true,
         ...ohter,
         hideInSearch: true,
       };
@@ -160,7 +163,7 @@ const AddTable = forwardRef((props, ref) => {
       valueType: 'option',
       fixed: 'right',
       width: 100,
-      render: (text, record, _, action) => [
+      render: (text, record, index, action) => [
         <a
           key="editable"
           onClick={() => {
@@ -175,7 +178,7 @@ const AddTable = forwardRef((props, ref) => {
         <a
           key="delete"
           onClick={() => {
-            deleteTableList(record);
+            deleteTableList(index);
           }}
         >
           {formatMessage({ id: 'page.common.column.operate.delete' })}
@@ -189,12 +192,14 @@ const AddTable = forwardRef((props, ref) => {
         <span style={{ color: 'red' }}>*</span>
         {formatMessage({ id: 'page.cargoManagement.form.required' })}
       </div>
-      <Form formRef={formRef} layout="inline" name="dynamic_rule"
-        initialValues={
-          {
-            name: props?.customerData?.name
-          }
-        }>
+      <Form
+        formRef={formRef}
+        layout="inline"
+        name="dynamic_rule"
+        initialValues={{
+          name: props?.customerData?.name,
+        }}
+      >
         <Form.Item
           name="username"
           label={formatMessage({
@@ -252,8 +257,8 @@ const AddTable = forwardRef((props, ref) => {
         actionRef={actionRef}
         rowKey="key"
         search={false}
-        className={styles.order_tab}
-        scroll={{ x: 2300 }}
+        className="order_tab"
+        scroll={{ x: 'max-content' }}
         toolBarRender={() => {
           return Object.keys(OPERATE_CONFIG).map(key => {
             return key.includes('import') ? (
@@ -285,10 +290,11 @@ const AddTable = forwardRef((props, ref) => {
       />
       {showEditModal && (
         <CargoForm
-          currentRow={{...currentRow, client_id: selectCustomer?.id}}
+          currentRow={{ ...currentRow, client_id: selectCustomer?.id }}
           showEditModal={showEditModal}
           setShowEditModal={() => setShowEditModal(false)}
-          editTableList={(val) => editTableList(val, currentRow)}/>
+          editTableList={val => editTableList(val, currentRow)}
+        />
       )}
     </div>
   );

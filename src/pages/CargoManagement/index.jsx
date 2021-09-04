@@ -30,12 +30,12 @@ import AddTable from './components/AddTable';
 import CargoForm from './components/CargoForm';
 import Statistic from './components/Statistic';
 import styles from './style.less';
-import styled from 'styled-components'
+import styled from 'styled-components';
 const Wrap = styled.div`
-  .ant-badge-status-text{
-    font-size: 12px;
+  .ant-badge-status-text {
+    font-size: 10px;
   }
-`
+`;
 const TableList = props => {
   const CheckboxGroup = Checkbox.Group;
   const { formatMessage } = useIntl();
@@ -78,6 +78,12 @@ const TableList = props => {
       func: () => {
         setCurrentRow(false);
         setShowEditModal(true);
+      },
+    },
+    'page.common.column.operate.delete': {
+      // 删除
+      func: () => {
+        setOrderStatus(-1);
       },
     },
     'page.cargoManagement.operate.exWarehouse': {
@@ -207,6 +213,7 @@ const TableList = props => {
       dataIndex: 'index',
       valueType: 'indexBorder',
       width: 48,
+      // size: 10,
       fixed: 'left',
     },
     {
@@ -285,7 +292,7 @@ const TableList = props => {
           labelWidth: 100,
         }}
         bordered
-        className={styles.order_tab}
+        className="order_tab"
         size="middle"
         scroll={{ x: 'max-content', y: `calc(100vh - 400px)` }}
         rowSelection={{
