@@ -153,7 +153,16 @@ const AddTable = forwardRef((props, ref) => {
       //ellipsis: true,
       width: 80,
     },
-    ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).map(key => {
+    {
+      title: formatMessage({
+        id: 'page.cargoManagement.column.forward_company',
+      }),
+      dataIndex: 'forward_company',
+      hideInSearch: true,
+      //ellipsis: true,
+      width: 80,
+    },
+    ...COLUMNS_KEYS.slice(3, COLUMNS_KEYS.length - 1).map(key => {
       const ohter = SEARCH_CONFIG()[key] || {};
       return {
         title: formatMessage({ id: `page.cargoManagement.column.${key}` }),
