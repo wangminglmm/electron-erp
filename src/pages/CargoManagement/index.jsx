@@ -239,7 +239,7 @@ const TableList = props => {
         dataIndex: key.split('.'),
         hideInSearch: true,
         width: 80,
-        ellipsis: true,
+        //ellipsis: true,
         ...ohter,
       };
     }),

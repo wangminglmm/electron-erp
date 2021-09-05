@@ -144,13 +144,13 @@ const AddTable = forwardRef((props, ref) => {
       dataIndex: 'client_id',
       hideInSearch: true,
       hideInTable: true,
-      ellipsis: true,
+      //ellipsis: true,
     },
     {
       title: formatMessage({ id: 'page.cargoManagement.column.client.name' }),
       dataIndex: 'client_name',
       hideInSearch: true,
-      ellipsis: true,
+      //ellipsis: true,
       width: 80,
     },
     ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).map(key => {
@@ -159,7 +159,7 @@ const AddTable = forwardRef((props, ref) => {
         title: formatMessage({ id: `page.cargoManagement.column.${key}` }),
         dataIndex: key,
         width: 80,
-        ellipsis: true,
+        //ellipsis: true,
         ...ohter,
         hideInSearch: true,
       };
