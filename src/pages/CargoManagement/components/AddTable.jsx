@@ -144,11 +144,14 @@ const AddTable = forwardRef((props, ref) => {
       dataIndex: 'client_id',
       hideInSearch: true,
       hideInTable: true,
+      ellipsis: true,
     },
     {
       title: formatMessage({ id: 'page.cargoManagement.column.client.name' }),
       dataIndex: 'client_name',
       hideInSearch: true,
+      ellipsis: true,
+      width: 80,
     },
     ...COLUMNS_KEYS.slice(4, COLUMNS_KEYS.length - 1).map(key => {
       const ohter = SEARCH_CONFIG()[key] || {};
@@ -299,7 +302,7 @@ const AddTable = forwardRef((props, ref) => {
       />
       {showEditModal && (
         <CargoForm
-          currentRow={{ ...currentRow, client_id: selectCustomer?.id }}
+          currentRow={{ ...(currentRow || {}), client_id: selectCustomer?.id }}
           showEditModal={showEditModal}
           setShowEditModal={() => setShowEditModal(false)}
           editTableList={val => editTableList(val, currentRow)}

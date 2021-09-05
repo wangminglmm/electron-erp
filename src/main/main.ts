@@ -21,6 +21,7 @@ function createWindow() {
   });
   if (isDevelopment) {
     mainWindow.loadURL(`http://localhost:${process.env.PORT || '8000'}`);
+    // mainWindow.webContents.openDevTools()
   } else {
     // The production environment hides menus
     Menu.setApplicationMenu(null);
