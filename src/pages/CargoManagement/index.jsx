@@ -33,7 +33,8 @@ import styles from './style.less';
 import styled from 'styled-components';
 const Wrap = styled.div`
   .ant-badge-status-text {
-    font-size: 10px;
+    color: black;
+    font-size: 12px;
   }
 `;
 const TableList = props => {
@@ -54,7 +55,7 @@ const TableList = props => {
   useEffect(() => {
     if (props?.location?.query?.id) {
       setCurrentRow(false);
-      setShowEditModal(true);
+      //setShowEditModal(true);
       setCustomerData(props?.location?.query);
     }
     if (!showExportModal) {
