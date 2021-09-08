@@ -1,3 +1,4 @@
+import React from 'react';
 import { parse } from 'querystring';
 import moment from 'moment';
 import { localeInfo } from 'umi';
@@ -30,5 +31,10 @@ export const dateFormat = (time, dataFormat = 'YYYY-MM-DD HH:mm:ss') =>
 export const getDoubleMessage = ({ id }: { id: string }) => {
   const cnMsg = localeInfo['zh-CN']?.messages?.[id];
   const ruMsg = localeInfo['ru-RU']?.messages?.[id];
-  return `${cnMsg}(${ruMsg})`;
+  return (
+    <div>
+      {`${cnMsg}`}
+      <div>{ruMsg}</div>
+    </div>
+  );
 };
