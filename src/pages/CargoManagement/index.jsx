@@ -31,6 +31,8 @@ import CargoForm from './components/CargoForm';
 import Statistic from './components/Statistic';
 import styles from './style.less';
 import styled from 'styled-components';
+import { getDoubleMessage } from '@/utils/utils';
+
 const Wrap = styled.div`
   .ant-badge-status-text {
     color: black;
@@ -236,7 +238,7 @@ const TableList = props => {
         ohter.initialValue = query.name || '';
       }
       return {
-        title: formatMessage({ id: `page.cargoManagement.column.${key}` }),
+        title: getDoubleMessage({ id: `page.cargoManagement.column.${key}` }),
         dataIndex: key.split('.'),
         hideInSearch: true,
         width: 80,
