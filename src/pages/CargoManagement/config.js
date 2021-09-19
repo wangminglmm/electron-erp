@@ -187,13 +187,15 @@ export const SEARCH_CONFIG = () => {
     delivery_method: {
       valueEnum: {
         '1': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.delivery_method_1',
+            onText: true
           }),
         },
         '2': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.delivery_method_2',
+            onText: true
           }),
         },
       },
@@ -201,13 +203,15 @@ export const SEARCH_CONFIG = () => {
     payment_method: {
       valueEnum: {
         '1': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.payment_method_1',
+            onText: true
           }),
         },
         '2': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.payment_method_2',
+            onText: true
           }),
         },
       },
@@ -216,13 +220,15 @@ export const SEARCH_CONFIG = () => {
       hideInSearch: false,
       valueEnum: {
         '0': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.complete_0',
+            onText: true
           }),
         },
         '1': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.complete_1',
+            onText: true
           }),
         },
       },
