@@ -28,9 +28,12 @@ export const getPageQuery = () => parse(window.location.href.split('?')[1]);
 export const dateFormat = (time, dataFormat = 'YYYY-MM-DD HH:mm:ss') =>
   moment(time).format(dataFormat);
 
-export const getDoubleMessage = ({ id, onText }: { id: string, onText: boolean },) => {
+export const getDoubleMessage = ({ id, onText, separator }: { id: string, onText: boolean, separator: string },) => {
   const cnMsg = localeInfo['zh-CN']?.messages?.[id];
   const ruMsg = localeInfo['ru-RU']?.messages?.[id];
+  if (separator) {
+    return `${cnMsg}${separator}${ruMsg}`
+  }
   if (onText) {
     return `${cnMsg}(${ruMsg})`
   }

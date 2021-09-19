@@ -191,7 +191,7 @@ const TableList = props => {
   // 导出
   const setExport = async () => {
     const fields = checkedList.reduce((obj, key) => {
-      obj[key] = getDoubleMessage({ id: `page.cargoManagement.column.${key}`, onText: true });
+      obj[key] = getDoubleMessage({ id: `page.cargoManagement.column.${key}`, separator: "::" });
       return obj;
     }, {});
     localStorage.setItem(
@@ -394,11 +394,19 @@ const TableList = props => {
             setShowExportModal(false);
           }}
         >
+          {/* {
+            COLUMNS_KEYS.map((key) => {
+
+            })
+          } */}
+
           <CheckboxGroup
+            style={{marginTop: 10}}
             options={COLUMNS_KEYS.map(key => {
               return {
                 label: getDoubleMessage({
                   id: `page.cargoManagement.column.${key}`,
+                  onText: true
                 }),
                 value: key,
               };

@@ -33,7 +33,7 @@ import {
 } from '../config';
 import moment from 'moment';
 import { getCustomerList } from '../service';
-
+import { getDoubleMessage } from '@/utils/utils';
 const CargoForm = forwardRef((props, ref) => {
   const { formatMessage } = useIntl();
   const formRef = useRef();
@@ -208,44 +208,51 @@ const CargoForm = forwardRef((props, ref) => {
             options={[
               {
                 value: '1',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_1',
+                  onText: true
                 }),
               },
               {
                 value: '2',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_2',
+                  onText: true
                 }),
               },
               {
                 value: '3',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_3',
+                  onText: true
                 }),
               },
               {
                 value: '4',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_4',
+                  onText: true
                 }),
               },
               {
                 value: '5',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_5',
+                  onText: true
                 }),
               },
               {
                 value: '6',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_6',
+                  onText: true
                 }),
               },
               {
                 value: '7',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_7',
+                  onText: true
                 }),
               },
             ]}
@@ -298,14 +305,16 @@ const CargoForm = forwardRef((props, ref) => {
             options={[
               {
                 value: '1',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.delivery_method_1',
+                  onText: true
                 }),
               },
               {
                 value: '2',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.delivery_method_2',
+                  onText: true
                 }),
               },
             ]}
@@ -366,32 +375,37 @@ const CargoForm = forwardRef((props, ref) => {
             options={[
               {
                 value: '1',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_1',
+                  onText: true
                 }),
               },
               {
                 value: '2',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_2',
+                  onText: true
                 }),
               },
               {
                 value: '3',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_3',
+                  onText: true
                 }),
               },
               {
                 value: '4',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_4',
+                  onText: true
                 }),
               },
               {
                 value: '5',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_5',
+                  onText: true
                 }),
               },
             ]}
@@ -484,14 +498,16 @@ const CargoForm = forwardRef((props, ref) => {
             })}
             options={[
               {
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.charge_method_1',
+                  onText: true
                 }),
                 value: '1',
               },
               {
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.charge_method_2',
+                  onText: true
                 }),
                 value: '2',
               },
@@ -633,14 +649,16 @@ const CargoForm = forwardRef((props, ref) => {
             options={[
               {
                 value: '1',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.payment_method_1',
+                  onText: true
                 }),
               },
               {
                 value: '2',
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: 'page.cargoManagement.options.payment_method_2',
+                  onText: true
                 }),
               },
             ]}
