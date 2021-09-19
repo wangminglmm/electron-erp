@@ -32,6 +32,7 @@ export default {
   'page.cargoManagement.column.unit_price': 'ЦЕНА（$）',
   'page.cargoManagement.column.desc': 'Примечания',
   'page.cargoManagement.column.status': 'Статус',
+  'page.cargoManagement.column.user.user_name': 'одиночный',
   'page.cargoManagement.column.complete': 'Информация о заказе',
 
   // 操作字段

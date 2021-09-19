@@ -32,6 +32,7 @@ export default {
   'page.cargoManagement.column.unit_price': '单价（$）',
   'page.cargoManagement.column.desc': '备注',
   'page.cargoManagement.column.status': '状态',
+  'page.cargoManagement.column.user.user_name': '制单人',
   'page.cargoManagement.column.complete': '订单信息',
 
   // 操作字段
