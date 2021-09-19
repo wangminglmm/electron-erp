@@ -191,7 +191,7 @@ const TableList = props => {
   // 导出
   const setExport = async () => {
     const fields = checkedList.reduce((obj, key) => {
-      obj[key] = formatMessage({ id: `page.cargoManagement.column.${key}` });
+      obj[key] = getDoubleMessage({ id: `page.cargoManagement.column.${key}`, onText: true });
       return obj;
     }, {});
     localStorage.setItem(
@@ -220,7 +220,7 @@ const TableList = props => {
       fixed: 'left',
     },
     {
-      title: formatMessage({ id: `page.cargoManagement.column.date` }),
+      title: getDoubleMessage({ id: `page.cargoManagement.column.date` }),
       dataIndex: 'index',
       hideInTable: true,
       valueType: 'dateRange',
@@ -292,7 +292,8 @@ const TableList = props => {
         actionRef={actionRef}
         rowKey="id"
         search={{
-          labelWidth: 100,
+          labelWidth: 200,
+          split: true
         }}
         bordered
         className="order_tab"
@@ -385,8 +386,8 @@ const TableList = props => {
           visible={showExportModal}
           formRef={formRef}
           okText={formatMessage({ id: 'page.cargoManagement.button.export' })}
-          onOk={() => {
-            setExport();
+          onOk={async () => {
+            await setExport();
             setShowExportModal(false);
           }}
           onCancel={() => {
@@ -396,7 +397,7 @@ const TableList = props => {
           <CheckboxGroup
             options={COLUMNS_KEYS.map(key => {
               return {
-                label: formatMessage({
+                label: getDoubleMessage({
                   id: `page.cargoManagement.column.${key}`,
                 }),
                 value: key,

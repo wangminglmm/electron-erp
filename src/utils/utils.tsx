@@ -28,12 +28,15 @@ export const getPageQuery = () => parse(window.location.href.split('?')[1]);
 export const dateFormat = (time, dataFormat = 'YYYY-MM-DD HH:mm:ss') =>
   moment(time).format(dataFormat);
 
-export const getDoubleMessage = ({ id }: { id: string }) => {
+export const getDoubleMessage = ({ id, onText }: { id: string, onText: boolean },) => {
   const cnMsg = localeInfo['zh-CN']?.messages?.[id];
   const ruMsg = localeInfo['ru-RU']?.messages?.[id];
+  if (onText) {
+    return `${cnMsg}(${ruMsg})`
+  }
   return (
     <div>
-      {`${cnMsg}`}
+      <div>{`${cnMsg}`}</div>
       <div>{ruMsg}</div>
     </div>
   );

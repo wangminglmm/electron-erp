@@ -1,6 +1,6 @@
 import { getAreaList } from './service';
 import { useIntl } from 'umi';
-
+import { getDoubleMessage } from '@/utils/utils'
 // 列表字段
 export const COLUMNS_KEYS = [
   'status',
@@ -55,19 +55,19 @@ export const SEARCH_CONFIG = () => {
       hideInSearch: false,
       valueEnum: {
         '0': {
-          text: formatMessage({ id: 'page.cargoManagement.options.status_1' }),
+          text: getDoubleMessage({ id: 'page.cargoManagement.options.status_1', onText: true }),
           color: '#ff7955',
         },
         '1': {
-          text: formatMessage({ id: 'page.cargoManagement.options.status_2' }),
+          text: getDoubleMessage({ id: 'page.cargoManagement.options.status_2', onText: true }),
           color: 'yellow',
         },
         '2': {
-          text: formatMessage({ id: 'page.cargoManagement.options.status_3' }),
+          text: getDoubleMessage({ id: 'page.cargoManagement.options.status_3', onText: true }),
           color: '#3af',
         },
         '3': {
-          text: formatMessage({ id: 'page.cargoManagement.options.status_4' }),
+          text: getDoubleMessage({ id: 'page.cargoManagement.options.status_4', onText: true }),
           color: 'green',
         },
       },
@@ -76,28 +76,33 @@ export const SEARCH_CONFIG = () => {
       hideInSearch: false,
       valueEnum: {
         '1': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.category_1',
+            onText: true
           }),
         },
         '2': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.category_2',
+            onText: true
           }),
         },
         '3': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.category_3',
+            onText: true
           }),
         },
         '4': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.category_4',
+            onText: true
           }),
         },
         '5': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.category_5',
+            onText: true
           }),
         },
       },
@@ -106,38 +111,44 @@ export const SEARCH_CONFIG = () => {
       hideInSearch: false,
       valueEnum: {
         '1': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.transport_1',
+            onText: true
           }),
         },
         '2': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.transport_2',
+            onText: true
           }),
         },
         '3': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.transport_3',
+            onText: true
           }),
         },
         '4': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.transport_4',
+            onText: true
           }),
         },
         '5': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.transport_5',
+            onText: true
           }),
         },
         '6': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.transport_6',
           }),
         },
         '7': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.transport_7',
+            onText: true
           }),
         },
       },
@@ -160,13 +171,15 @@ export const SEARCH_CONFIG = () => {
     charge_method: {
       valueEnum: {
         '1': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.charge_method_1',
+            onText: true
           }),
         },
         '2': {
-          text: formatMessage({
+          text: getDoubleMessage({
             id: 'page.cargoManagement.options.charge_method_2',
+            onText: true
           }),
         },
       },
