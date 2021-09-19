@@ -20,7 +20,7 @@ export default {
   'page.cargoManagement.column.item_count': '小件数',
   'page.cargoManagement.column.package_count': '包数',
   'page.cargoManagement.column.charge_method': '计费方式',
-  'page.cargoManagement.column.product_value': '货值',
+  'page.cargoManagement.column.product_value': '货值（$）',
   'page.cargoManagement.column.insurance_fee': '保险费（$）',
   'page.cargoManagement.column.check_fee': '验货费（$）',
   'page.cargoManagement.column.pack_method': '打包方式',
