@@ -1,4 +1,5 @@
 import request from '@/utils/request';
+import { notification, message } from 'antd';
 
 // 获取货物列表
 export async function fetchCargoList(params) {
@@ -21,8 +22,6 @@ export async function getCustomerList(params) {
     params,
   });
 }
-
-
 
 // 新增
 export async function addData(params) {
@@ -56,21 +55,52 @@ export async function exportData(params) {
 }
 
 // 获取下载模版地址
-export async function getDownloadUrl(params) {
-  return request('/static/excel/orders.xls', {
-    method: 'POST',
-    data: {},
-  });
+export async function getDownloadUrl(file_url, targetPath) {
+  // return request('/static/excel/orders.xls?v='+new Date().getTime(), {
+  //   method: 'POST',
+  //   data: {},
+  // });
+  // Save variable to know progress
+  // var received_bytes = 0;
+  // var total_bytes = 0;
+  // var _request = require('request');
+  // var fs = require('fs');
+  // var req = _request(file_url,{
+  //     method: 'GET'
+  // });
+  // var out = fs.createWriteStream(targetPath);
+  // req.pipe(out);
+  // req.on('response', function ( data ) {
+  //     // Change the total bytes value to get progress later.
+  //     total_bytes = parseInt(data.headers['content-length' ]);
+  // });
+  // req.on('data', function(chunk) {
+  //     // Update the received bytes
+  //     received_bytes += chunk.length;
+  //     showProgress(received_bytes, total_bytes);
+  // });
+  // req.on('end', function() {
+  //   notification.success({
+  //     description: '下载完成',
+  //     message: '下载完成',
+  //   });
+  // });
 }
 
+function showProgress(received, total) {
+  var percentage = (received * 100) / total;
+  console.log(
+    percentage + '% | ' + received + ' bytes out of ' + total + ' bytes.',
+  );
+}
 // 导入
 
 export async function importExcel(formData) {
   return request('/orders/import', {
     method: 'POST',
     requestType: 'form',
-    body: formData
-  })
+    body: formData,
+  });
 }
 
 // 修改订单状态
@@ -78,6 +108,6 @@ export async function importExcel(formData) {
 export async function saveState(data) {
   return request('/orders/saveState', {
     method: 'POST',
-    data: data
-  })
+    data: data,
+  });
 }

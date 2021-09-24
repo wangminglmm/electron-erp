@@ -234,7 +234,8 @@ export const SEARCH_CONFIG = () => {
       },
     },
     complete: {
-      hideInSearch: false,
+      hideInSearch: true,
+      hideInTable: true,
       valueEnum: {
         '0': {
           text: getDoubleMessage({

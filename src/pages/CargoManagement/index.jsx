@@ -191,7 +191,10 @@ const TableList = props => {
   // 导出
   const setExport = async () => {
     const fields = checkedList.reduce((obj, key) => {
-      obj[key] = getDoubleMessage({ id: `page.cargoManagement.column.${key}`, separator: "::" });
+      obj[key] = getDoubleMessage({
+        id: `page.cargoManagement.column.${key}`,
+        separator: '::',
+      });
       return obj;
     }, {});
     localStorage.setItem(
@@ -204,7 +207,8 @@ const TableList = props => {
       ids: selectedRowKeys,
     });
     if (res?.data?.link) {
-      window.open(res.data.link);
+      //window.open(res.data.link);
+      window.location.href = res.data.link;
     }
   };
 
@@ -293,7 +297,7 @@ const TableList = props => {
         rowKey="id"
         search={{
           labelWidth: 200,
-          split: true
+          split: true,
         }}
         bordered
         className="order_tab"
@@ -401,12 +405,12 @@ const TableList = props => {
           } */}
 
           <CheckboxGroup
-            style={{marginTop: 10}}
+            style={{ marginTop: 10 }}
             options={COLUMNS_KEYS.map(key => {
               return {
                 label: getDoubleMessage({
                   id: `page.cargoManagement.column.${key}`,
-                  onText: true
+                  onText: true,
                 }),
                 value: key,
               };

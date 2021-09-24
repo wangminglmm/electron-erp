@@ -39,6 +39,7 @@ export default {
   'page.cargoManagement.operate.add': 'Добавить информацию о грузе',
   'page.cargoManagement.operate.exWarehouse': 'Подтвердить доставку',
   'page.cargoManagement.operate.receiving': 'Подтвердить получение',
+  'page.cargoManagement.operate.settlement': 'Расчетный',
   'page.cargoManagement.operate.supplementCostPrice':
     'Дополнительная себестоимость',
   'page.cargoManagement.operate.supplementSellingPrice':
@@ -48,6 +49,12 @@ export default {
   'page.cargoManagement.operate.download': 'Загрузить шаблон',
   'page.cargoManagement.operate.completeOrderInfo':
     'Полная информация о заказе',
+
+  // 操作提示
+  'page.cargoManagement.tips.select': 'Выберите груз',
+  'page.cargoManagement.tips.confirmBatch':
+    'Вы действительно хотите выполнить пакетную операцию?',
+  'page.cargoManagement.tips.batchSuccess': 'Операция выполнена успешно',
 
   // form字段
   'page.cargoManagement.form.required': 'is required',
@@ -84,4 +91,18 @@ export default {
   'page.cargoManagement.options.agent_1': 'Агент',
   'page.cargoManagement.options.charge_method_1': 'Вес',
   'page.cargoManagement.options.charge_method_2': 'Объем',
+
+  // 统计
+  'page.cargoManagement.statistic.volume': 'общий объём',
+  'page.cargoManagement.statistic.max_volume': 'Максимальный объем',
+  'page.cargoManagement.statistic.weight': 'Общий вес',
+  'page.cargoManagement.statistic.max_weight': 'Максимальный вес',
+  'page.cargoManagement.statistic.de density': 'Общая плотность',
+  'page.cargoManagement.statistic.avg_density': 'Средняя плотность',
+  'page.cargoManagement.statistic.package_count': 'Общее количество пакетов',
+  'page.cargoManagement.statistic.amount': 'Общий фрахт',
+  'page.cargoManagement.statistic.pack': 'Общая стоимость упаковки',
+  'page.cargoManagement.statistic.finish_pay': 'Расчетная комиссия',
+  'page.cargoManagement.statistic.unfinish_pay': 'Неоплаченные комиссии',
+  'page.cargoManagement.statistic.count': 'Всего голосов',
 };

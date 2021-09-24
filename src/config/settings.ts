@@ -44,8 +44,8 @@ export interface SettingsType {
   /**
    * 404 货物管理模板路径
    */
-  downloadUrl: string
-  apiDomain: string
+  downloadUrl: string;
+  apiDomain: string;
 }
 
 const settings: SettingsType = {
@@ -61,7 +61,7 @@ const settings: SettingsType = {
   ],
   iconfontUrl: [],
   notFoundComponent: '@/pages/404',
-  downloadUrl: 'http://120.78.179.163:8888/static/excel/orders.xls',
+  downloadUrl: 'http://120.78.179.163:8888/static/excel/import.xlsx',
   apiDomain: 'http://120.78.179.163:8888',
 };
 
