@@ -37,7 +37,7 @@ import { getDoubleMessage } from '@/utils/utils';
 const CargoForm = forwardRef((props, ref) => {
   const { formatMessage } = useIntl();
   const formRef = useRef();
-  const customerListRef = useRef()
+  const customerListRef = useRef();
   // 计算
   const handleCalc = type => {
     const values = formRef.current.getFieldsValue();
@@ -54,15 +54,15 @@ const CargoForm = forwardRef((props, ref) => {
       product_value,
     } = values;
     const calc_config = {
-      'density': () => {
+      density: () => {
         // 密度
-        let density = '0'
-        if(weight && volume) {
-          density = (Number(weight) / Number(volume)).toFixed(2)
+        let density = '0';
+        if (weight && volume) {
+          density = (Number(weight) / Number(volume)).toFixed(2);
         }
-        formRef.current.setFieldsValue({ density: density});
+        formRef.current.setFieldsValue({ density: density });
       },
-      'amount': () => {
+      amount: () => {
         // 总费用
         let amount = 0;
         if (charge_method == '2') {
@@ -73,17 +73,19 @@ const CargoForm = forwardRef((props, ref) => {
         }
         formRef.current.setFieldsValue({ amount: amount + '' || '0' });
       },
-      'total_payment': () => {
+      total_payment: () => {
         // 总应付款
         let total_payment =
-        Number(amount) +
-        Number(check_fee) +
-        Number(insurance_fee) +
-        Number(advance_fee) +
-        Number(pack_fee);
-        formRef.current.setFieldsValue({ total_payment: total_payment + '' || '0' });
+          Number(amount) +
+          Number(check_fee) +
+          Number(insurance_fee) +
+          Number(advance_fee) +
+          Number(pack_fee);
+        formRef.current.setFieldsValue({
+          total_payment: total_payment + '' || '0',
+        });
       },
-      'insurance_fee': () => {
+      insurance_fee: () => {
         // 保险费
         let kg_val = product_value / weight;
         let percent = 0.01;
@@ -95,20 +97,27 @@ const CargoForm = forwardRef((props, ref) => {
           percent = 0.03;
         }
         let insurance_fee = percent * product_value;
-        formRef.current.setFieldsValue({ insurance_fee: insurance_fee + '' || '0' });
-        }
-    }
-    calc_config[type]()
+        formRef.current.setFieldsValue({
+          insurance_fee: insurance_fee + '' || '0',
+        });
+      },
+    };
+    calc_config[type]();
   };
   // 数据类型转换
   const conversionType = () => {
-    const keys = ['transport', 'category_id', 'charge_method', 'payment_method']
+    const keys = [
+      'transport',
+      'category_id',
+      'charge_method',
+      'payment_method',
+    ];
     return keys.reduce((obj, key) => {
-      const val = props.currentRow[key]
-      obj[key] = val == undefined ? '' :  `${val}`
-      return obj
-    }, {})
-  }
+      const val = props.currentRow[key];
+      obj[key] = val == undefined ? '' : `${val}`;
+      return obj;
+    }, {});
+  };
 
   // 获取客户列表
   const requestCustomerList = async () => {
@@ -116,8 +125,8 @@ const CargoForm = forwardRef((props, ref) => {
     const res = data.data.data.map(item => {
       return { ...item, label: item.name, value: item.id };
     });
-    customerListRef.current = res
-    return res
+    customerListRef.current = res;
+    return res;
   };
   return (
     <div>
@@ -133,20 +142,24 @@ const CargoForm = forwardRef((props, ref) => {
         visible={props.showEditModal}
         destroyOnClose
         formRef={formRef}
-        modalProps= {{
-          onCancel:() => {
+        modalProps={{
+          onCancel: () => {
             Modal.confirm({
-              title: formatMessage({ id: 'page.cargoManagement.confirm.cancel' }),
+              title: formatMessage({
+                id: 'page.cargoManagement.confirm.cancel',
+              }),
               onOk: async () => {
-                props.setShowEditModal(false)
+                props.setShowEditModal(false);
               },
-            })
-          }
+            });
+          },
         }}
         onFinish={async value => {
-          const {client_id} = value
-          const client_name = customerListRef.current?.find((item => item.id === client_id))?.name
-          props.editTableList({...value, client_name});
+          const { client_id } = value;
+          const client_name = customerListRef.current?.find(
+            item => item.id === client_id,
+          )?.name;
+          props.editTableList({ ...value, client_name });
           props.setShowEditModal(false);
           formRef.current?.resetFields();
         }}
@@ -157,7 +170,7 @@ const CargoForm = forwardRef((props, ref) => {
         }}
       >
         <ProForm.Group>
-        <ProFormSelect
+          <ProFormSelect
             name="client_id"
             label={formatMessage({
               id: 'page.cargoManagement.column.client.name',
@@ -210,49 +223,49 @@ const CargoForm = forwardRef((props, ref) => {
                 value: '1',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_1',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '2',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_2',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '3',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_3',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '4',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_4',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '5',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_5',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '6',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_6',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '7',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.transport_7',
-                  onText: true
+                  onText: true,
                 }),
               },
             ]}
@@ -307,14 +320,14 @@ const CargoForm = forwardRef((props, ref) => {
                 value: '1',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.delivery_method_1',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '2',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.delivery_method_2',
-                  onText: true
+                  onText: true,
                 }),
               },
             ]}
@@ -377,35 +390,35 @@ const CargoForm = forwardRef((props, ref) => {
                 value: '1',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_1',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '2',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_2',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '3',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_3',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '4',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_4',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '5',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.category_5',
-                  onText: true
+                  onText: true,
                 }),
               },
             ]}
@@ -442,7 +455,7 @@ const CargoForm = forwardRef((props, ref) => {
                 required: true,
               },
             ]}
-            width="170px"
+            width="210px"
             name="density"
             label={formatMessage({
               id: 'page.cargoManagement.column.density',
@@ -500,14 +513,14 @@ const CargoForm = forwardRef((props, ref) => {
               {
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.charge_method_1',
-                  onText: true
+                  onText: true,
                 }),
                 value: '1',
               },
               {
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.charge_method_2',
-                  onText: true
+                  onText: true,
                 }),
                 value: '2',
               },
@@ -542,17 +555,14 @@ const CargoForm = forwardRef((props, ref) => {
                 //required: true,
               },
             ]}
-            width="170px"
+            width="210px"
             name="insurance_fee"
             label={formatMessage({
               id: 'page.cargoManagement.column.insurance_fee',
             })}
             fieldProps={{
               addonAfter: (
-                <Button
-                  type="link"
-                  onClick={() => handleCalc('insurance_fee')}
-                >
+                <Button type="link" onClick={() => handleCalc('insurance_fee')}>
                   {formatMessage({
                     id: 'page.cargoManagement.button.calc',
                   })}
@@ -651,14 +661,14 @@ const CargoForm = forwardRef((props, ref) => {
                 value: '1',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.payment_method_1',
-                  onText: true
+                  onText: true,
                 }),
               },
               {
                 value: '2',
                 label: getDoubleMessage({
                   id: 'page.cargoManagement.options.payment_method_2',
-                  onText: true
+                  onText: true,
                 }),
               },
             ]}
@@ -678,10 +688,7 @@ const CargoForm = forwardRef((props, ref) => {
             })}
             fieldProps={{
               addonAfter: (
-                <Button
-                  type="link"
-                  onClick={() => handleCalc('total_payment')}
-                >
+                <Button type="link" onClick={() => handleCalc('total_payment')}>
                   {formatMessage({
                     id: 'page.cargoManagement.button.calc',
                   })}

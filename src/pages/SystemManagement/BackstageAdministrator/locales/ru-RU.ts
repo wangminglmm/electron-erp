@@ -11,4 +11,5 @@ export default {
 
   // поле формы
   'page.backstageAdministrator.field.setPassword': 'Установить пароль',
+  'page.backstageAdministrator.field.password': 'пароль',
 };

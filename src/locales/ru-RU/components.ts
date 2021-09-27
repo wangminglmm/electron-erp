@@ -16,5 +16,5 @@ export default {
   'page.common.enum.status.close': 'Отключить',
 
   // 提示
-  'page.common.confirm.delete': 'Вы уверены, что хотите удалить? ',
+  'page.common.confirm.delete': 'Вы уверены, что хотите удалить?',
 };
