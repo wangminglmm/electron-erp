@@ -68,10 +68,15 @@ const AddTable = forwardRef((props, ref) => {
       func: () => {},
     },
     'page.cargoManagement.operate.download': {
-      func: () => {
-        //getDownloadUrl(settings.downloadUrl+'?'+new Date().getTime(),'./');
-        window.location.href =
-          settings.downloadUrl + '?' + new Date().getTime();
+      func: async () => {
+        const data = await getDownloadUrl();
+        const link = data.data.link;
+        if (link) {
+          window.location.href = link;
+        } else {
+          window.location.href =
+            settings.downloadUrl + '?' + new Date().getTime();
+        }
       },
     },
   };

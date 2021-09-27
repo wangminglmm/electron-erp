@@ -55,11 +55,10 @@ export async function exportData(params) {
 }
 
 // 获取下载模版地址
-export async function getDownloadUrl(file_url, targetPath) {
-  // return request('/static/excel/orders.xls?v='+new Date().getTime(), {
-  //   method: 'POST',
-  //   data: {},
-  // });
+export async function getDownloadUrl() {
+  return request('/orders/getTemplateLink', {
+    method: 'GET',
+  });
   // Save variable to know progress
   // var received_bytes = 0;
   // var total_bytes = 0;
