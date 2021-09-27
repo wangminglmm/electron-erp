@@ -66,7 +66,7 @@ export default {
 
   // 枚举字段
   'page.cargoManagement.options.status_1': 'Склад',
-  'page.cargoManagement.options.status_2': 'Вне библиотеки',
+  'page.cargoManagement.options.status_2': 'Отправлено',
   'page.cargoManagement.options.status_3': 'Прибыло',
   'page.cargoManagement.options.category_1': 'Небольшой универмаг',
   'page.cargoManagement.options.category_2': 'Большой универмаг',
