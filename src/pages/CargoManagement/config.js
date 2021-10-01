@@ -173,6 +173,9 @@ export const SEARCH_CONFIG = () => {
     departure: {
       hideInSearch: false,
       valueType: 'select',
+      fieldProps: {
+        mode: 'multiple',
+      },
       request: () => requestAreaList(1),
       params: {},
     },
