@@ -40,7 +40,7 @@ const SecurityLayout: React.FC<SecurityLayoutProps> = props => {
   }
 
   if (!isLogin && pathname !== '/user/login') {
-    return <Redirect to={`/user/login?${queryString}`} />;
+    // return <Redirect to={`/user/login?${queryString}`} />;
   }
 
   return <>{children}</>;

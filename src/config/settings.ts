@@ -50,7 +50,7 @@ export interface SettingsType {
 
 const settings: SettingsType = {
   siteTitle: 'erp',
-  topNavEnable: true,
+  topNavEnable: false,
   headFixed: true,
   siteTokenKey: 'login_token',
   siteUserNameKey: 'login_username',

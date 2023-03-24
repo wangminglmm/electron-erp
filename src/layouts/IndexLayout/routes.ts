@@ -25,7 +25,7 @@ const IndexLayoutRoutes: RoutesDataItem[] = [
         path: 'role-management',
         component: '@/pages/SystemManagement/RoleManagement',
         name: 'systemManagement.roleManagement',
-      }
+      },
     ],
   },
   // 客户管理
@@ -56,7 +56,7 @@ const IndexLayoutRoutes: RoutesDataItem[] = [
         component: '@/pages/AreaManagement',
         name: 'areaManagement',
       },
-    ]
+    ],
   },
 ];
 

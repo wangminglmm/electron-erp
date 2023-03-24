@@ -3,7 +3,7 @@ import { useIntl } from 'umi';
 import styles from './statistic.less';
 const Statistic = props => {
   const { formatMessage } = useIntl();
-  const { statistic } = props;
+  const { statistic = {} } = props;
   const arr = Object.keys(statistic);
   return (
     <div className={styles.box}>

@@ -30,7 +30,7 @@ export interface IndexLayoutProps extends ConnectProps {
   topNavEnable: boolean;
   headFixed: boolean;
   userRoles: string[];
-  authMenuData: any[]
+  authMenuData: any[];
 }
 
 const IndexLayout: React.FC<IndexLayoutProps> = props => {
@@ -43,11 +43,11 @@ const IndexLayout: React.FC<IndexLayoutProps> = props => {
     location,
     route,
     children,
-    authMenuData
+    authMenuData,
   } = props;
 
   const { formatMessage } = useIntl();
-  const history = useHistory()
+  const history = useHistory();
   const { pathname } = location;
   const { routes } = route;
 
@@ -108,53 +108,58 @@ const IndexLayout: React.FC<IndexLayoutProps> = props => {
     }
   }, [routeParentPaths, collapsed]);
   const findCurrentRoute = (routesConfig, fe_name) => {
-    let res
-    for(let item of routesConfig) {
+    let res;
+    for (let item of routesConfig) {
       if (item.name == fe_name) {
-        res = item
+        res = item;
       }
       if (item.routes) {
-        res = findCurrentRoute(item.routes, fe_name)
+        res = findCurrentRoute(item.routes, fe_name);
       }
       if (res) {
-        return res
+        return res;
       }
     }
-  }
-  const menuMap = useMemo(() => authMenuData.reduce((ret, item) => {
-    const fe_name = item.fe_name
+  };
+  const menuMap = useMemo(
+    () =>
+      authMenuData.reduce((ret, item) => {
+        const fe_name = item.fe_name;
 
-    const route = findCurrentRoute(IndexLayoutRoutes, fe_name)
-    ret[fe_name] = route
-    return ret
-  }, {}), [authMenuData])
+        const route = findCurrentRoute(IndexLayoutRoutes, fe_name);
+        ret[fe_name] = route;
+        return ret;
+      }, {}),
+    [authMenuData],
+  );
   useEffect(() => {
-    console.log(pathname, menuMap, Object.values(menuMap))
-    const isPassed = Object.values(menuMap).find((v) => v.path === pathname)
-    console.log(isPassed)
-    console.log(location)
+    console.log(pathname, menuMap, Object.values(menuMap));
+    const isPassed = Object.values(menuMap).find(v => v.path === pathname);
+    console.log(isPassed);
+    console.log(location);
     if (Object.keys(menuMap).length && !isPassed) {
       // TODO
       // history.push('/404')
     }
-  }, [menuMap, pathname])
-  const filterMenu = (menus) => menus.filter((item) => {
-      const children = item.routes?.filter(v => menuMap[v.name])
+  }, [menuMap, pathname]);
+  const filterMenu = menus =>
+    menus.filter(item => {
+      const children = item.routes?.filter(v => menuMap[v.name]);
       if (children?.length) {
-        return true
+        return true;
       }
-      return menuMap[item.name]
-    })
+      return menuMap[item.name];
+    });
   // 根据用户权限设置权限菜单
   useEffect(() => {
-    let menuData = IndexLayoutRoutes
+    let menuData = IndexLayoutRoutes;
     // TODO
-    menuData = filterMenu(menuData)
+    // menuData = filterMenu(menuData)
     setMenuData(menuData);
     if (menuData.length) {
-      history.push(menuData[0]?.path)
+      history.push(menuData[0]?.path);
     }
-    console.log(menuData)
+    console.log(menuData);
   }, []);
 
   return (
@@ -205,6 +210,6 @@ export default connect(
     topNavEnable: global.topNavEnable,
     headFixed: global.headFixed,
     userRoles: user.currentUser.roles,
-    authMenuData: user.currentUser.authMenuData
+    authMenuData: user.currentUser.authMenuData,
   }),
 )(IndexLayout);
